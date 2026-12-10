@@ -1,11 +1,11 @@
 import React, { Suspense, lazy, useMemo, useRef } from 'react';
-import { Download, Monitor, ShieldCheck, Smartphone } from 'lucide-react';
+import { Download, Monitor, Smartphone } from 'lucide-react';
 import { AURORA_VERSION, DOWNLOAD_RELEASES } from '../data/auroraData';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { HeroMobileStage } from './HeroMobileStage';
 import { IPhone15ProFrame } from './IPhone15ProFrame';
 
-// Lazy-load the heavy framer-motion parallax stage ONLY on desktop viewports (>= 768px)
+// Lazy-load the desktop parallax stage ONLY on desktop viewports (>= 768px)
 const HeroDesktopStage = lazy(() => import('./HeroDesktopStage'));
 
 const DesktopStageFallback: React.FC = () => (
@@ -25,7 +25,7 @@ const DesktopStageFallback: React.FC = () => (
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="flex-1 bg-[#06080d]" />
+          <div className="flex-1 bg-[#06070a]" />
         </div>
       </IPhone15ProFrame>
     </div>
@@ -52,37 +52,32 @@ export const HeroParallaxStage: React.FC = () => {
     <section
       id="top"
       ref={sectionRef}
-      className="relative isolate overflow-hidden pt-24 pb-14 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28"
+      className="relative isolate overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
-        {/* Left: Crisp Editorial Value Proposition & Direct Platform CTA */}
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+        {/* Left: Editorial Value Proposition & Direct Platform CTA */}
         <div className="lg:col-span-6">
-          <div className="mb-4 inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-[11.5px] font-medium text-white/85 sm:mb-5 sm:px-3.5 sm:text-[12.5px]">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald" />
-            <span>v{AURORA_VERSION}</span>
-            <span className="hidden text-white/35 min-[360px]:inline">•</span>
-            <span className="text-cyan">Android &amp; Windows siap pasang</span>
-          </div>
-
-          <h1
-            className="font-display text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-[50px] lg:text-[58px]"
-            style={{ textWrap: 'balance' }}
-          >
-            Pemutar musik Liquid Glass. Tanpa iklan, tanpa kunci.
-          </h1>
-
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/75 sm:mt-5 sm:text-[17px]">
-            Aurora Music menyatukan antarmuka kaca cair 1:1 di Android, Windows, dan iOS dengan{' '}
-            <strong className="font-semibold text-white">Poster 3D AI + Live Photo mengambang</strong>,{' '}
-            <strong className="font-semibold text-white">12 Audio FX DSP</strong>, serta lirik sinkron yang
-            tervalidasi—100% gratis dan kode sumbernya bisa Anda cek sendiri di GitHub.
+          <p className="mb-4 font-mono text-[12px] tracking-tight text-white/50 sm:text-[12.5px]">
+            Rilis v{AURORA_VERSION} / Android, Windows, iOS
           </p>
 
-          {/* Primary Platform Download Controls — full-width thumb-friendly on mobile */}
-          <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+          <h1
+            className="font-display text-[36px] font-bold leading-[1.04] tracking-[-0.035em] text-white sm:text-[54px] lg:text-[62px]"
+            style={{ textWrap: 'balance' }}
+          >
+            Pemutar musik Liquid Glass. Gratis penuh, tanpa iklan.
+          </h1>
+
+          <p className="mt-5 max-w-lg text-[15.5px] leading-[1.65] text-white/68 sm:text-[17px]">
+            Antarmuka kaca cair seragam di Android, Windows, dan iOS. Lengkap dengan Poster 3D AI,
+            12 efek Audio FX DSP, dan lirik sinkron. Seluruh kode sumber terbuka di GitHub.
+          </p>
+
+          {/* Primary Platform Download Controls */}
+          <div className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <a
               href={primaryRelease.directUrl}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3 text-[14.5px] font-bold text-black transition-transform hover:scale-[1.02] active:scale-[0.98] sm:w-auto sm:px-6 sm:text-[15px] md:shadow-[0_14px_40px_-12px_rgba(255,255,255,0.5)]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-6 py-3 text-[14.5px] font-semibold text-[#060709] transition-colors hover:bg-white/90 sm:w-auto sm:text-[15px]"
             >
               {primaryRelease.id === 'windows' ? (
                 <Monitor className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -96,38 +91,37 @@ export const HeroParallaxStage: React.FC = () => {
 
             <a
               href="#unduh"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/[0.1] sm:w-auto sm:text-[14.5px]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 text-[14px] font-medium text-white/85 transition-colors hover:border-white/35 hover:text-white sm:w-auto sm:text-[14.5px]"
             >
-              <Download className="h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
-              <span>Semua Platform (Android, Win, iOS)</span>
+              <Download className="h-4 w-4 shrink-0 text-white/65" aria-hidden="true" />
+              <span>Lihat semua platform</span>
             </a>
           </div>
 
-          {/* Grounded verified metadata */}
-          <dl className="mt-7 grid max-w-lg grid-cols-3 gap-3 border-t border-white/10 pt-5 sm:mt-9 sm:gap-4 sm:pt-6">
+          {/* Grounded verified specs — quiet architectural hairline strip */}
+          <dl className="mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6">
             <div>
-              <dt className="text-[11.5px] text-white/55 sm:text-[12px]">Iklan &amp; Paywall</dt>
-              <dd className="mt-1 whitespace-nowrap font-display text-[17px] font-bold tabular-nums text-white sm:text-[22px]">
+              <dt className="text-[11.5px] text-white/45">Biaya</dt>
+              <dd className="mt-1 font-display text-[17px] font-semibold tabular-nums text-white sm:text-[20px]">
                 0 Rp
               </dd>
             </div>
             <div>
-              <dt className="text-[11.5px] text-white/55 sm:text-[12px]">Audio FX DSP</dt>
-              <dd className="mt-1 whitespace-nowrap font-display text-[17px] font-bold tabular-nums text-white sm:text-[22px]">
-                12 Preset
+              <dt className="text-[11.5px] text-white/45">Audio DSP</dt>
+              <dd className="mt-1 font-display text-[17px] font-semibold tabular-nums text-white sm:text-[20px]">
+                12 efek
               </dd>
             </div>
             <div>
-              <dt className="text-[11.5px] text-white/55 sm:text-[12px]">Transparansi</dt>
-              <dd className="mt-1 flex items-center gap-1.5 whitespace-nowrap font-display text-[17px] font-bold tabular-nums text-mint sm:text-[22px]">
-                <ShieldCheck className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
-                <span>4 Repo</span>
+              <dt className="text-[11.5px] text-white/45">Kode sumber</dt>
+              <dd className="mt-1 font-display text-[17px] font-semibold tabular-nums text-white sm:text-[20px]">
+                4 repo
               </dd>
             </div>
           </dl>
         </div>
 
-        {/* Right: Ultra-fast Lite iPhone 15 Pro on Mobile | Lazy-Loaded 3-Phone Parallax on Desktop */}
+        {/* Right: Lite iPhone 15 Pro on Mobile | Lazy-Loaded 3-Phone Stage on Desktop */}
         <div className="lg:col-span-6">
           {isMobile ? (
             <HeroMobileStage />

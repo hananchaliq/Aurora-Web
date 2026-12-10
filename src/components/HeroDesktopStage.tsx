@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { Pause, Play, Sparkles } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { AURORA_VERSION } from '../data/auroraData';
 import { IPhone15ProFrame } from './IPhone15ProFrame';
 
@@ -17,7 +17,7 @@ interface HeroDesktopStageProps {
 }
 
 /**
- * Rich multi-depth 3-iPhone 15 Pro parallax showcase — lazy-loaded ONLY on desktop viewports (>= 768px)
+ * Multi-depth 3-iPhone 15 Pro showcase — lazy-loaded ONLY on desktop viewports (>= 768px)
  * so mobile browsers never download framer-motion or run scroll/pointer 3D tilt physics.
  */
 const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
@@ -30,15 +30,14 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
   });
 
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
-  const centerY = useTransform(smoothProgress, [0, 1], [0, prefersReducedMotion ? 0 : -42]);
-  const leftCardY = useTransform(smoothProgress, [0, 1], [0, prefersReducedMotion ? 0 : -82]);
-  const rightCardY = useTransform(smoothProgress, [0, 1], [0, prefersReducedMotion ? 0 : 60]);
-  const auraScale = useTransform(smoothProgress, [0, 1], [1, prefersReducedMotion ? 1 : 1.14]);
+  const centerY = useTransform(smoothProgress, [0, 1], [0, prefersReducedMotion ? 0 : -36]);
+  const leftCardY = useTransform(smoothProgress, [0, 1], [0, prefersReducedMotion ? 0 : -68]);
+  const rightCardY = useTransform(smoothProgress, [0, 1], [0, prefersReducedMotion ? 0 : 48]);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const tiltY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), { stiffness: 160, damping: 22 });
-  const tiltX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), { stiffness: 160, damping: 22 });
+  const tiltY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), { stiffness: 160, damping: 22 });
+  const tiltX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), { stiffness: 160, damping: 22 });
 
   const handleStageMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReducedMotion) return;
@@ -56,28 +55,18 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Desktop-only subtle Aurora acoustic prism glow + acoustic grid */}
-      <motion.div
-        style={{ scale: auraScale }}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-28 -z-10 mx-auto h-[520px] max-w-5xl opacity-50 blur-[105px]"
-      >
-        <div
-          className="h-full w-full rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle at 28% 42%, rgba(94,230,255,0.28), transparent 55%), radial-gradient(circle at 68% 36%, rgba(157,125,255,0.26), transparent 55%), radial-gradient(circle at 52% 72%, rgba(71,235,173,0.22), transparent 52%)',
-          }}
-        />
-      </motion.div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 acoustic-grid" />
-
       <div
         onMouseMove={handleStageMove}
         onMouseLeave={handleStageLeave}
         className="relative mx-auto w-full max-w-[520px] lg:max-w-none"
         style={{ perspective: 1150 }}
       >
+        {/* Subtle studio rim light strictly behind hardware phones (no neon blob, no square grid) */}
+        <div
+          aria-hidden="true"
+          className="hero-stage-light pointer-events-none absolute -inset-10 -z-10"
+        />
+
         <motion.div
           style={prefersReducedMotion ? undefined : { rotateX: tiltX, rotateY: tiltY }}
           className="relative mx-auto flex min-h-[600px] items-center justify-center"
@@ -85,9 +74,9 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
           {/* Left Plane: iPhone 15 Pro — Beranda with Liquid Glass Loupe */}
           <motion.div
             style={{ y: leftCardY }}
-            initial={{ opacity: 0, x: -24 }}
+            initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="absolute left-0 top-14 w-[192px] -rotate-6 lg:w-[206px]"
           >
             <IPhone15ProFrame size="sm" dynamicIsland="idle">
@@ -106,9 +95,9 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
           {/* Right Plane: iPhone 15 Pro — Full Player + 12 Audio FX */}
           <motion.div
             style={{ y: rightCardY }}
-            initial={{ opacity: 0, x: 24 }}
+            initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="absolute right-0 bottom-8 w-[192px] rotate-6 lg:w-[206px]"
           >
             <IPhone15ProFrame size="sm" dynamicIsland="idle">
@@ -127,9 +116,9 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
           {/* Center Hero Focal iPhone 15 Pro: Live Photo 3D + Interactive Dynamic Island */}
           <motion.div
             style={{ y: centerY }}
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 w-[274px] lg:w-[286px]"
           >
             <IPhone15ProFrame
@@ -140,10 +129,8 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
               showHomeIndicator
             >
               <div className="flex h-full w-full flex-col bg-[#050608]">
-                {/* Top safe area for iPhone 15 Pro Status Bar & Dynamic Island */}
                 <div className="h-[5.6%] shrink-0 bg-[#050608]" />
 
-                {/* Uncropped 9:16 Live Photo 3D Render */}
                 <div className="relative aspect-[9/16] w-full shrink-0 overflow-hidden bg-surface">
                   {shouldPlayVideo ? (
                     <video
@@ -169,13 +156,11 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
                   )}
                 </div>
 
-                {/* Clean footer caption below 9:16 canvas + play/pause motion control */}
-                <div className="flex flex-1 flex-col justify-start gap-1 bg-[#06080d] px-3.5 pt-2 pb-5">
+                <div className="flex flex-1 flex-col justify-start gap-1 bg-[#06070a] px-3.5 pt-2 pb-5">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-cyan">
-                      <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      <span>Live Photo 3D • v{AURORA_VERSION}</span>
-                    </div>
+                    <span className="text-[10.5px] font-semibold text-white/90">
+                      Live Photo 3D <span className="font-mono text-white/45">v{AURORA_VERSION}</span>
+                    </span>
                     <button
                       type="button"
                       onClick={() => setPaused((p) => !p)}
@@ -189,8 +174,8 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
                       )}
                     </button>
                   </div>
-                  <p className="truncate text-[10.5px] leading-tight text-white/75">
-                    Subjek AI 100% statis, panel lagu 3D melayang.
+                  <p className="truncate text-[10.5px] leading-tight text-white/60">
+                    Subjek foto statis, panel lagu 3D melayang.
                   </p>
                 </div>
               </div>
@@ -198,8 +183,8 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
           </motion.div>
         </motion.div>
 
-        <p className="mt-3 text-center text-[12px] text-white/48">
-          Tangkapan layar &amp; render asli Aurora Music v{AURORA_VERSION} • Klik Dynamic Island untuk Live Activity
+        <p className="mt-3 text-center text-[12px] text-white/45">
+          Tangkapan layar asli Aurora v{AURORA_VERSION}. Klik Dynamic Island untuk melihat Live Activity.
         </p>
       </div>
     </MotionConfig>

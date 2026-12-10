@@ -3,13 +3,11 @@ import {
   Check,
   Copy,
   ExternalLink,
-  HeartHandshake,
   Lock,
   Mail,
   MessageCircle,
   RefreshCw,
   Send,
-  ShieldCheck,
 } from 'lucide-react';
 import { JAJAN_PRESETS, TIKTOK_HANDLE, TIKTOK_URL } from '../data/auroraData';
 
@@ -58,7 +56,7 @@ export const FeedbackAndJajan: React.FC = () => {
     }
   }, []);
 
-  // Defer challenge fetch until user scrolls near the feedback section (saves an eager request on mobile load)
+  // Defer challenge fetch until user scrolls near the feedback section
   useEffect(() => {
     mountedAtRef.current = Date.now();
     const el = sectionRef.current;
@@ -89,7 +87,7 @@ export const FeedbackAndJajan: React.FC = () => {
     if (!challenge) {
       setFeedbackNotice({
         ok: false,
-        text: 'Endpoint verifikasi belum terhubung (mode preview lokal). Di domain produksi aurora.naan.my.id form ini aktif penuh, atau gunakan TikTok @rmdhnan_.',
+        text: 'Endpoint verifikasi belum terhubung (mode preview lokal). Di aurora.naan.my.id form ini aktif penuh, atau kirim lewat TikTok @rmdhnan_.',
       });
       return;
     }
@@ -142,7 +140,7 @@ export const FeedbackAndJajan: React.FC = () => {
     }
   };
 
-  const tiktokTemplate = `Halo Hanan! [${category} • Aurora v1.3.0]\nPerangkat: ${device || 'Android / Windows / iOS'}\nPesan: ${message || '(tulis saran atau kendala di sini)'}`;
+  const tiktokTemplate = `Halo Hanan! [${category} | Aurora v1.3.0]\nPerangkat: ${device || 'Android / Windows / iOS'}\nPesan: ${message || '(tulis saran atau kendala di sini)'}`;
 
   const handleCopyTikTokTemplate = async () => {
     try {
@@ -154,7 +152,7 @@ export const FeedbackAndJajan: React.FC = () => {
     }
   };
 
-  // === Right Column: "Jajanin" Support Card ===
+  // === Right Column: "Jajanin" Support Panel ===
   const [selectedPreset, setSelectedPreset] = useState<(typeof JAJAN_PRESETS)[number]['id']>('cemilan');
   const [jajanNote, setJajanNote] = useState('');
   const [openingWa, setOpeningWa] = useState(false);
@@ -199,25 +197,21 @@ export const FeedbackAndJajan: React.FC = () => {
   };
 
   return (
-    <section id="masukan" ref={sectionRef} className="cv-auto relative py-14 sm:py-24">
+    <section id="masukan" ref={sectionRef} className="cv-auto border-t border-white/[0.08] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-6 sm:gap-8 lg:grid-cols-12">
-          {/* LEFT: Protected Feedback (Email Shield + TikTok @rmdhnan_) */}
-          <div className="rounded-[24px] p-5 aurora-glass-strong sm:rounded-[28px] sm:p-7 lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="font-display text-[26px] font-bold text-white sm:text-[30px]">
-                  Open Saran, Kritik &amp; Laporan Bug
-                </h2>
-                <p className="mt-1 text-[14.5px] text-white/68">
-                  Setiap masukan Anda langsung menentukan perbaikan di update Aurora selanjutnya.
-                </p>
-              </div>
-            </div>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* LEFT: Open Unboxed Feedback Form */}
+          <div className="min-w-0 lg:col-span-7">
+            <h2 className="font-display text-[28px] font-bold tracking-[-0.03em] text-white sm:text-[34px]">
+              Kirim saran atau lapor bug
+            </h2>
+            <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-white/62 sm:text-[15px]">
+              Masukan Anda langsung dipakai sebagai acuan perbaikan di pembaruan Aurora berikutnya.
+            </p>
 
-            {/* Channel switcher */}
+            {/* Clean underline channel switcher */}
             <div
-              className="mt-5 inline-flex rounded-full border border-white/10 bg-black/40 p-1"
+              className="mt-6 flex gap-6 border-b border-white/10"
               role="tablist"
               aria-label="Pilih saluran kritik dan saran"
             >
@@ -226,20 +220,24 @@ export const FeedbackAndJajan: React.FC = () => {
                 role="tab"
                 aria-selected={channel === 'email'}
                 onClick={() => setChannel('email')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
-                  channel === 'email' ? 'bg-white text-black' : 'text-white/70 hover:text-white'
+                className={`inline-flex min-h-[42px] items-center gap-2 border-b-2 pb-2.5 text-[13.5px] font-medium transition-colors ${
+                  channel === 'email'
+                    ? 'border-white text-white'
+                    : 'border-transparent text-white/50 hover:text-white/80'
                 }`}
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Email Terproteksi</span>
+                <span>Form email</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={channel === 'tiktok'}
                 onClick={() => setChannel('tiktok')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
-                  channel === 'tiktok' ? 'bg-white text-black' : 'text-white/70 hover:text-white'
+                className={`inline-flex min-h-[42px] items-center gap-2 border-b-2 pb-2.5 text-[13.5px] font-medium transition-colors ${
+                  channel === 'tiktok'
+                    ? 'border-white text-white'
+                    : 'border-transparent text-white/50 hover:text-white/80'
                 }`}
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -248,15 +246,7 @@ export const FeedbackAndJajan: React.FC = () => {
             </div>
 
             {channel === 'email' ? (
-              <form onSubmit={handleFeedbackSubmit} className="mt-5 space-y-4">
-                <div className="flex items-start gap-2.5 rounded-2xl border border-emerald/20 bg-emerald/[0.06] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-emerald/95">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>
-                    Proteksi anti-spam aktif: alamat email tidak pernah ditampilkan mentah di kode publik,
-                    dilindungi honeypot, verifikasi hitung bertanda tangan server, dan rate limit 3 pesan/15 menit.
-                  </span>
-                </div>
-
+              <form onSubmit={handleFeedbackSubmit} className="mt-6 space-y-4">
                 {/* Hidden Honeypot for automated bots */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="companyWebsite">Website perusahaan</label>
@@ -271,10 +261,10 @@ export const FeedbackAndJajan: React.FC = () => {
                   />
                 </div>
 
-                <div className="grid gap-3.5 sm:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="fb-name" className="mb-1.5 block text-[13px] font-medium text-white/80">
-                      Nama / Panggilan
+                    <label htmlFor="fb-name" className="mb-1.5 block text-[13px] font-medium text-white/75">
+                      Nama / panggilan
                     </label>
                     <input
                       id="fb-name"
@@ -283,18 +273,18 @@ export const FeedbackAndJajan: React.FC = () => {
                       placeholder="Contoh: Raka"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/35 focus-visible:border-cyan focus-visible:ring-2 focus-visible:ring-cyan/30 focus:outline-none sm:text-[14px]"
+                      className="w-full rounded-xl border border-white/12 bg-[#0b0d12] px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/30 focus-visible:border-white/50 focus-visible:ring-2 focus-visible:ring-white/20 focus:outline-none sm:text-[14px]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="fb-category" className="mb-1.5 block text-[13px] font-medium text-white/80">
+                    <label htmlFor="fb-category" className="mb-1.5 block text-[13px] font-medium text-white/75">
                       Kategori
                     </label>
                     <select
                       id="fb-category"
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full rounded-xl border border-white/12 bg-[#0b0d12] px-3.5 py-2.5 text-[16px] text-white focus-visible:border-cyan focus-visible:ring-2 focus-visible:ring-cyan/30 focus:outline-none sm:text-[14px]"
+                      className="w-full rounded-xl border border-white/12 bg-[#0b0d12] px-3.5 py-2.5 text-[16px] text-white focus-visible:border-white/50 focus-visible:ring-2 focus-visible:ring-white/20 focus:outline-none sm:text-[14px]"
                     >
                       {FEEDBACK_CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -306,23 +296,23 @@ export const FeedbackAndJajan: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="fb-device" className="mb-1.5 block text-[13px] font-medium text-white/80">
-                    Perangkat yang dipakai (opsional)
+                  <label htmlFor="fb-device" className="mb-1.5 block text-[13px] font-medium text-white/75">
+                    Perangkat (opsional)
                   </label>
                   <input
                     id="fb-device"
                     type="text"
                     maxLength={48}
-                    placeholder="Contoh: Redmi Note 12 / Windows 11 / iPhone 13"
+                    placeholder="Contoh: Redmi Note 12, Windows 11, atau iPhone 15"
                     value={device}
                     onChange={(e) => setDevice(e.target.value)}
-                    className="w-full rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/35 focus-visible:border-cyan focus-visible:ring-2 focus-visible:ring-cyan/30 focus:outline-none sm:text-[14px]"
+                    className="w-full rounded-xl border border-white/12 bg-[#0b0d12] px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/30 focus-visible:border-white/50 focus-visible:ring-2 focus-visible:ring-white/20 focus:outline-none sm:text-[14px]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="fb-message" className="mb-1.5 block text-[13px] font-medium text-white/80">
-                    Kritik, Saran, atau Detail Bug
+                  <label htmlFor="fb-message" className="mb-1.5 block text-[13px] font-medium text-white/75">
+                    Detail masukan atau bug
                   </label>
                   <textarea
                     id="fb-message"
@@ -330,21 +320,21 @@ export const FeedbackAndJajan: React.FC = () => {
                     required
                     minLength={10}
                     maxLength={1200}
-                    placeholder="Tulis jujur apa yang sudah enak dan bagian mana yang masih perlu diperbaiki…"
+                    placeholder="Jelaskan apa yang perlu diperbaiki atau fitur yang ingin ditambahkan…"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full resize-y rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/35 focus-visible:border-cyan focus-visible:ring-2 focus-visible:ring-cyan/30 focus:outline-none sm:text-[14px]"
+                    className="w-full resize-y rounded-xl border border-white/12 bg-[#0b0d12] px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/30 focus-visible:border-white/50 focus-visible:ring-2 focus-visible:ring-white/20 focus:outline-none sm:text-[14px]"
                   />
                 </div>
 
                 {/* Signed Human Math Check */}
-                <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-black/35 p-3.5">
-                  <Lock className="h-4 w-4 text-cyan" aria-hidden="true" />
-                  <label htmlFor="fb-math" className="text-[13.5px] font-medium text-white/85">
+                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-[#0b0d12] p-3.5">
+                  <Lock className="h-4 w-4 text-white/55" aria-hidden="true" />
+                  <label htmlFor="fb-math" className="text-[13.5px] font-medium text-white/80">
                     {challenge
-                      ? `Verifikasi manusia: ${challenge.a} + ${challenge.b} =`
+                      ? `Verifikasi: ${challenge.a} + ${challenge.b} =`
                       : challengeOffline
-                        ? 'Verifikasi server aktif saat live di Vercel'
+                        ? 'Verifikasi server aktif di aurora.naan.my.id'
                         : 'Memuat verifikasi…'}
                   </label>
                   <input
@@ -356,15 +346,15 @@ export const FeedbackAndJajan: React.FC = () => {
                     placeholder="?"
                     value={challengeAnswer}
                     onChange={(e) => setChallengeAnswer(e.target.value)}
-                    className="w-20 rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 font-mono text-[16px] text-white focus-visible:border-cyan focus-visible:ring-2 focus-visible:ring-cyan/30 focus:outline-none disabled:opacity-50 sm:text-[14px]"
+                    className="w-20 rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 font-mono text-[16px] text-white focus-visible:border-white/50 focus-visible:ring-2 focus-visible:ring-white/20 focus:outline-none disabled:opacity-50 sm:text-[14px]"
                   />
                   <button
                     type="button"
                     onClick={() => void loadChallenge()}
                     aria-label="Segarkan angka verifikasi"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white/70 hover:text-white"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-white/65 transition-colors hover:text-white"
                   >
-                    <RefreshCw className="h-3.5 w-3.5" />
+                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
 
@@ -374,7 +364,7 @@ export const FeedbackAndJajan: React.FC = () => {
                     aria-live="polite"
                     className={`rounded-xl border px-4 py-3 text-[13.5px] ${
                       feedbackNotice.ok
-                        ? 'border-emerald/30 bg-emerald/10 text-mint'
+                        ? 'border-emerald/30 bg-emerald/10 text-white'
                         : 'border-rose-400/30 bg-rose-500/10 text-rose-200'
                     }`}
                   >
@@ -384,31 +374,36 @@ export const FeedbackAndJajan: React.FC = () => {
                         href={feedbackNotice.mailtoUrl}
                         className="mt-2 inline-flex items-center gap-1 font-semibold text-white underline"
                       >
-                        <span>Klik di sini jika aplikasi email tidak terbuka otomatis</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        <span>Buka aplikasi email secara manual</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-[14.5px] font-bold text-black transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60"
-                >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>{submitting ? 'Memverifikasi & mengirim…' : 'Kirim Saran / Kritik'}</span>
-                </button>
+                <div className="pt-1">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[14.5px] font-semibold text-[#060709] transition-colors hover:bg-white/90 disabled:opacity-60 sm:w-auto"
+                  >
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    <span>{submitting ? 'Memverifikasi & mengirim…' : 'Kirim masukan'}</span>
+                  </button>
+                  <p className="mt-2.5 text-[12px] leading-relaxed text-white/45">
+                    Alamat email tidak pernah dicantumkan mentah di kode publik. Dilindungi
+                    honeypot, verifikasi server, dan batas 3 pesan per 15 menit.
+                  </p>
+                </div>
               </form>
             ) : (
-              <div className="mt-5 space-y-4">
-                <p className="text-[14.5px] leading-relaxed text-white/75">
-                  Lebih nyaman kasih masukan lewat kolom komentar atau DM TikTok? Salin format singkat di
-                  bawah lalu langsung kirim ke akun resmi{' '}
-                  <strong className="text-white">{TIKTOK_HANDLE}</strong>.
+              <div className="mt-6 space-y-4">
+                <p className="text-[14.5px] leading-relaxed text-white/68">
+                  Lebih nyaman lewat DM atau komentar TikTok? Salin format singkat berikut lalu
+                  kirim ke <strong className="font-medium text-white">{TIKTOK_HANDLE}</strong>.
                 </p>
 
-                <div className="rounded-2xl border border-white/12 bg-black/45 p-4 font-mono text-[13px] leading-relaxed text-white/80 whitespace-pre-wrap">
+                <div className="rounded-xl border border-white/10 bg-[#0b0d12] p-4 font-mono text-[13px] leading-relaxed text-white/80 whitespace-pre-wrap">
                   {tiktokTemplate}
                 </div>
 
@@ -417,7 +412,7 @@ export const FeedbackAndJajan: React.FC = () => {
                     href={TIKTOK_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-bold text-black transition-transform hover:scale-[1.01]"
+                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#060709] transition-colors hover:bg-white/90"
                   >
                     <span>Buka TikTok {TIKTOK_HANDLE}</span>
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -425,34 +420,29 @@ export const FeedbackAndJajan: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void handleCopyTikTokTemplate()}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 text-[13.5px] font-semibold text-white hover:bg-white/[0.1]"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-[13.5px] font-medium text-white/85 transition-colors hover:border-white/30 hover:text-white"
                   >
-                    {copiedTikTok ? <Check className="h-4 w-4 text-mint" /> : <Copy className="h-4 w-4" />}
-                    <span>{copiedTikTok ? 'Tersalin' : 'Salin Format'}</span>
+                    {copiedTikTok ? <Check className="h-4 w-4 text-emerald" /> : <Copy className="h-4 w-4" />}
+                    <span>{copiedTikTok ? 'Tersalin' : 'Salin format'}</span>
                   </button>
                 </div>
               </div>
             )}
           </div>
 
-          {/* RIGHT: "Jajanin Hanan" Interactive Support Card */}
-          <aside className="flex flex-col justify-between rounded-[24px] p-5 aurora-glass sm:rounded-[28px] sm:p-7 lg:col-span-5">
+          {/* RIGHT: Restrained Secondary Support Panel ("Jajanin Hanan") */}
+          <aside className="flex min-w-0 flex-col justify-between rounded-2xl aurora-panel p-5 sm:p-7 lg:col-span-5">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-mint/25 bg-mint/10 px-3 py-1 text-[12px] font-semibold text-mint">
-                <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Dukungan Sukarela</span>
-              </div>
-
-              <h2 className="mt-3.5 font-display text-[26px] font-bold leading-tight text-white sm:text-[30px]">
+              <h2 className="font-display text-[24px] font-bold leading-tight tracking-tight text-white sm:text-[26px]">
                 Mau jajanin pembuat Aurora?
               </h2>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-white/70">
-                Aurora 100% gratis tanpa iklan. Kalau aplikasi ini kepake dan Anda mau jajanin Hanan buat
-                semangatin update berikutnya, pilih format chat di bawah lalu langsung kirim lewat WhatsApp.
+              <p className="mt-2 text-[14px] leading-relaxed text-white/62">
+                Aurora gratis tanpa iklan. Kalau aplikasinya terpakai dan Anda ingin traktir Hanan
+                secara sukarela, pilih format pesan lalu kirim lewat WhatsApp.
               </p>
 
               {/* Preset template selector */}
-              <div className="mt-5 space-y-2">
+              <div className="mt-5 divide-y divide-white/[0.08] border-y border-white/[0.08]">
                 {JAJAN_PRESETS.map((preset) => {
                   const active = preset.id === selectedPreset;
                   return (
@@ -460,14 +450,22 @@ export const FeedbackAndJajan: React.FC = () => {
                       key={preset.id}
                       type="button"
                       onClick={() => setSelectedPreset(preset.id)}
-                      className={`w-full rounded-2xl border p-3.5 text-left transition-colors ${
-                        active
-                          ? 'border-mint/45 bg-mint/[0.09]'
-                          : 'border-white/10 bg-black/30 hover:border-white/20'
+                      className={`flex w-full items-start justify-between gap-3 py-3 text-left transition-colors ${
+                        active ? 'text-white' : 'text-white/60 hover:text-white/85'
                       }`}
                     >
-                      <div className="text-[14px] font-semibold text-white">{preset.label}</div>
-                      <div className="mt-0.5 text-[12.5px] text-white/58">{preset.hint}</div>
+                      <div>
+                        <div className="text-[14px] font-semibold">{preset.label}</div>
+                        <div className="mt-0.5 text-[12px] text-white/48">{preset.hint}</div>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={`mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                          active ? 'border-white bg-white' : 'border-white/25'
+                        }`}
+                      >
+                        {active && <span className="h-1.5 w-1.5 rounded-full bg-[#060709]" />}
+                      </span>
                     </button>
                   );
                 })}
@@ -475,24 +473,24 @@ export const FeedbackAndJajan: React.FC = () => {
 
               {/* Optional custom note */}
               <div className="mt-4">
-                <label htmlFor="jajan-note" className="mb-1.5 block text-[12.5px] font-medium text-white/75">
-                  Tambah catatan bebas (opsional)
+                <label htmlFor="jajan-note" className="mb-1.5 block text-[12.5px] font-medium text-white/70">
+                  Catatan tambahan (opsional)
                 </label>
                 <input
                   id="jajan-note"
                   type="text"
                   maxLength={220}
-                  placeholder="Contoh: Semangat bikin update fitur equalizer-nya!"
+                  placeholder="Contoh: Semangat update equalizer-nya!"
                   value={jajanNote}
                   onChange={(e) => setJajanNote(e.target.value)}
-                  className="w-full rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/35 focus-visible:border-mint focus-visible:ring-2 focus-visible:ring-mint/30 focus:outline-none sm:text-[13.5px]"
+                  className="w-full rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/30 focus-visible:border-white/50 focus-visible:ring-2 focus-visible:ring-white/20 focus:outline-none sm:text-[13.5px]"
                 />
               </div>
 
               {/* Live preview of WA message */}
-              <div className="mt-4 rounded-2xl border border-white/10 bg-black/45 p-3.5">
-                <div className="mb-1.5 text-[11.5px] font-semibold text-white/50">Preview pesan chat WA</div>
-                <p className="text-[13px] leading-relaxed text-white/82 whitespace-pre-wrap">
+              <div className="mt-4 rounded-xl border border-white/[0.08] bg-black/40 p-3.5">
+                <div className="mb-1 text-[11px] font-medium text-white/42">Preview pesan WA</div>
+                <p className="text-[12.5px] leading-relaxed text-white/78 whitespace-pre-wrap">
                   {fullJajanPreview}
                 </p>
               </div>
@@ -500,7 +498,11 @@ export const FeedbackAndJajan: React.FC = () => {
 
             <div className="mt-5 space-y-2.5">
               {jajanError && (
-                <p role="status" aria-live="polite" className="rounded-xl border border-amber-400/25 bg-amber-400/10 px-3.5 py-2 text-[12.5px] text-amber-200">
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="rounded-xl border border-amber-400/25 bg-amber-400/10 px-3.5 py-2 text-[12.5px] text-amber-200"
+                >
                   {jajanError}
                 </p>
               )}
@@ -509,19 +511,19 @@ export const FeedbackAndJajan: React.FC = () => {
                 type="button"
                 disabled={openingWa}
                 onClick={() => void handleOpenJajanChat()}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald px-5 py-3 text-[14.5px] font-bold text-[#05120a] transition-transform hover:scale-[1.015] active:scale-[0.985] disabled:opacity-65"
+                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-[#060709] transition-colors hover:bg-white/90 disabled:opacity-65"
               >
-                <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
-                <span>{openingWa ? 'Membuka WhatsApp…' : 'Chat WA untuk Jajanin'}</span>
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{openingWa ? 'Membuka WhatsApp…' : 'Chat WA untuk jajanin'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => void handleCopyJajanText()}
-                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-[13px] font-semibold text-white/85 transition-colors hover:bg-white/[0.09]"
+                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full border border-white/12 px-4 py-2 text-[13px] font-medium text-white/75 transition-colors hover:border-white/28 hover:text-white"
               >
-                {copiedJajan ? <Check className="h-4 w-4 text-mint" /> : <Copy className="h-4 w-4" />}
-                <span>{copiedJajan ? 'Format chat tersalin!' : 'Salin Format Chat'}</span>
+                {copiedJajan ? <Check className="h-4 w-4 text-emerald" /> : <Copy className="h-4 w-4" />}
+                <span>{copiedJajan ? 'Format chat tersalin' : 'Salin format chat'}</span>
               </button>
             </div>
           </aside>

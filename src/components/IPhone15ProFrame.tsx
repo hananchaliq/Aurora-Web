@@ -248,10 +248,10 @@ export const IPhone15ProFrame: React.FC<IPhone15ProFrameProps> = ({
                       </div>
                     </div>
                     <div className="flex shrink-0 items-end gap-[2.5px] pr-0.5" aria-hidden="true">
-                      <span className="aurora-eq-bar aurora-eq-1 h-3 w-[2.5px] rounded-full bg-cyan" />
-                      <span className="aurora-eq-bar aurora-eq-2 h-4 w-[2.5px] rounded-full bg-mint" />
-                      <span className="aurora-eq-bar aurora-eq-3 h-2.5 w-[2.5px] rounded-full bg-violet" />
-                      <span className="aurora-eq-bar aurora-eq-4 h-3.5 w-[2.5px] rounded-full bg-cyan" />
+                      <span className="aurora-eq-bar aurora-eq-1 h-3 w-[2.5px] rounded-full bg-amber-300" />
+                      <span className="aurora-eq-bar aurora-eq-2 h-4 w-[2.5px] rounded-full bg-orange-300" />
+                      <span className="aurora-eq-bar aurora-eq-3 h-2.5 w-[2.5px] rounded-full bg-amber-200" />
+                      <span className="aurora-eq-bar aurora-eq-4 h-3.5 w-[2.5px] rounded-full bg-amber-300" />
                     </div>
                   </>
                 ) : (
@@ -274,9 +274,9 @@ export const IPhone15ProFrame: React.FC<IPhone15ProFrameProps> = ({
                       </span>
                       {isNowPlaying && (
                         <span className="flex items-end gap-[1.5px]">
-                          <span className="aurora-eq-bar aurora-eq-1 h-[7px] w-[1.8px] rounded-full bg-cyan" />
-                          <span className="aurora-eq-bar aurora-eq-2 h-[10px] w-[1.8px] rounded-full bg-mint" />
-                          <span className="aurora-eq-bar aurora-eq-3 h-[6px] w-[1.8px] rounded-full bg-violet" />
+                          <span className="aurora-eq-bar aurora-eq-1 h-[7px] w-[1.8px] rounded-full bg-amber-300" />
+                          <span className="aurora-eq-bar aurora-eq-2 h-[10px] w-[1.8px] rounded-full bg-orange-300" />
+                          <span className="aurora-eq-bar aurora-eq-3 h-[6px] w-[1.8px] rounded-full bg-amber-200" />
                         </span>
                       )}
                     </div>
@@ -306,13 +306,13 @@ export const IPhone15ProFrame: React.FC<IPhone15ProFrameProps> = ({
                     <span className="flex items-end gap-[1.5px]">
                       {/* Static lightweight waveform bars on mobile lite mode; animated on desktop */}
                       <span
-                        className={`${lite ? '' : 'aurora-eq-bar aurora-eq-1 '}h-[7px] w-[1.8px] rounded-full bg-cyan`}
+                        className={`${lite ? '' : 'aurora-eq-bar aurora-eq-1 '}h-[7px] w-[1.8px] rounded-full bg-amber-300`}
                       />
                       <span
-                        className={`${lite ? '' : 'aurora-eq-bar aurora-eq-2 '}h-[10px] w-[1.8px] rounded-full bg-mint`}
+                        className={`${lite ? '' : 'aurora-eq-bar aurora-eq-2 '}h-[10px] w-[1.8px] rounded-full bg-orange-300`}
                       />
                       <span
-                        className={`${lite ? '' : 'aurora-eq-bar aurora-eq-3 '}h-[6px] w-[1.8px] rounded-full bg-violet`}
+                        className={`${lite ? '' : 'aurora-eq-bar aurora-eq-3 '}h-[6px] w-[1.8px] rounded-full bg-amber-200`}
                       />
                     </span>
                   )}

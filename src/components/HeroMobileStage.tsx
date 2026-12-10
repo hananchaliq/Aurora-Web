@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Play, Sparkles, Square } from 'lucide-react';
+import { Play, Square } from 'lucide-react';
 import { AURORA_VERSION } from '../data/auroraData';
 import { IPhone15ProFrame } from './IPhone15ProFrame';
 
@@ -29,12 +29,12 @@ export const HeroMobileStage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[300px]">
-      {/* Simple lightweight screen switcher */}
+    <div className="mx-auto w-full max-w-[292px]">
+      {/* Minimal underline tab bar */}
       <div
         role="tablist"
         aria-label="Pilih tampilan layar iPhone 15 Pro Aurora Music"
-        className="mb-4 grid grid-cols-3 gap-1 rounded-full border border-white/10 bg-[#0d1017] p-1"
+        className="mb-5 grid grid-cols-3 border-b border-white/10"
       >
         {PREVIEW_TABS.map((tab) => {
           const selected = tab.id === activeTab;
@@ -45,10 +45,10 @@ export const HeroMobileStage: React.FC = () => {
               role="tab"
               aria-selected={selected}
               onClick={() => handleTabChange(tab.id)}
-              className={`min-h-[36px] rounded-full px-2 py-1.5 text-[12px] font-semibold transition-colors ${
+              className={`min-h-[40px] border-b-2 pb-2 text-[13px] font-medium transition-colors ${
                 selected
-                  ? 'bg-white text-black'
-                  : 'text-white/70 active:bg-white/10 hover:text-white'
+                  ? 'border-white text-white'
+                  : 'border-transparent text-white/50 active:text-white/80'
               }`}
             >
               {tab.label}
@@ -68,10 +68,8 @@ export const HeroMobileStage: React.FC = () => {
         >
           {activeTab === 'live3d' ? (
             <div className="flex h-full w-full flex-col bg-[#050608]">
-              {/* Top safe area for iOS status bar + Dynamic Island */}
               <div className="h-[5.6%] shrink-0 bg-[#050608]" />
 
-              {/* Full uncropped 9:16 Live Photo 3D canvas */}
               <div className="relative aspect-[9/16] w-full shrink-0 overflow-hidden bg-[#0c0e13]">
                 {videoPlaying ? (
                   <video
@@ -98,13 +96,11 @@ export const HeroMobileStage: React.FC = () => {
                 )}
               </div>
 
-              {/* Clean bottom footer below the 9:16 poster (never overlaps cards or home indicator) */}
-              <div className="flex flex-1 flex-col justify-start gap-1 bg-[#06080d] px-3 pt-2 pb-5">
+              <div className="flex flex-1 flex-col justify-start gap-1 bg-[#06070a] px-3 pt-2 pb-5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1 text-[10.5px] font-semibold text-cyan">
-                    <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span>Live Photo 3D • v{AURORA_VERSION}</span>
-                  </div>
+                  <span className="text-[10.5px] font-semibold text-white/90">
+                    Live Photo 3D <span className="font-mono text-white/45">v{AURORA_VERSION}</span>
+                  </span>
                   <button
                     type="button"
                     onClick={() => setVideoPlaying((v) => !v)}
@@ -124,8 +120,8 @@ export const HeroMobileStage: React.FC = () => {
                     )}
                   </button>
                 </div>
-                <p className="truncate text-[10px] leading-tight text-white/75">
-                  Subjek AI statis, panel lagu 3D melayang.
+                <p className="truncate text-[10px] leading-tight text-white/60">
+                  Subjek foto statis, panel lagu 3D melayang.
                 </p>
               </div>
             </div>
@@ -153,7 +149,7 @@ export const HeroMobileStage: React.FC = () => {
         </IPhone15ProFrame>
       </div>
 
-      <p className="mt-3 text-center text-[12px] text-white/50">
+      <p className="mt-3.5 text-center text-[12px] text-white/45">
         Tangkapan layar asli Aurora Music v{AURORA_VERSION}
       </p>
     </div>
