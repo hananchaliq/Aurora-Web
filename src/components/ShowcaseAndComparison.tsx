@@ -15,6 +15,7 @@ export const ShowcaseAndComparison: React.FC = () => {
   const showNowPlayingIsland =
     activeSlide.id === 'live-poster' ||
     activeSlide.id === 'liquid-glass' ||
+    activeSlide.id === 'listen-sync' ||
     activeSlide.id === 'audio-dsp';
 
   const handleSelectSlide = (id: string) => {
@@ -95,7 +96,7 @@ export const ShowcaseAndComparison: React.FC = () => {
               )}
             </div>
             <p className="truncate text-[10px] leading-tight text-white/60">
-              Subjek foto statis, panel lagu 3D melayang.
+              Bayangan subjek nyata &amp; gerak hidup 3D.
             </p>
           </div>
         </div>
@@ -149,7 +150,7 @@ export const ShowcaseAndComparison: React.FC = () => {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => handleSelectSlide(slide.id)}
-                    className={`min-h-[42px] border-b-2 px-1 pb-2 text-[12px] font-medium transition-colors ${
+                    className={`min-h-[42px] min-w-0 truncate border-b-2 px-1 pb-2 text-[12px] font-medium transition-colors ${
                       selected
                         ? 'border-white text-white'
                         : 'border-transparent text-white/50 active:text-white/80'

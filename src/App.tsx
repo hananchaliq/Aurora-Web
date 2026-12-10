@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroParallaxStage } from './components/HeroParallaxStage';
 import { ShowcaseAndComparison } from './components/ShowcaseAndComparison';
@@ -8,7 +8,38 @@ import { FeedbackAndJajan } from './components/FeedbackAndJajan';
 import { FooterAndLicense } from './components/FooterAndLicense';
 import { useReleases } from './hooks/useReleases';
 
-export const App: React.FC = () => {
+const ListenInvitePage = lazy(() => import('./components/ListenInvitePage'));
+
+const LISTEN_PATH_RE = /^\/listen(?:\/([^/]*))?\/?$/i;
+const VALID_ROOM_CODE_RE = /^AUR-[A-Z0-9]{4,6}$/;
+
+interface ListenRouteMatch {
+  matched: true;
+  roomCode: string | null;
+  rawSegment: string;
+}
+
+function safeDecodeSegment(raw: string): string {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
+function matchListenRoute(pathname: string): ListenRouteMatch | null {
+  const match = LISTEN_PATH_RE.exec(pathname);
+  if (!match) return null;
+  const rawSegment = safeDecodeSegment(match[1] || '').trim();
+  const normalized = rawSegment.toUpperCase();
+  return {
+    matched: true,
+    roomCode: VALID_ROOM_CODE_RE.test(normalized) ? normalized : null,
+    rawSegment,
+  };
+}
+
+const LandingPage: React.FC = () => {
   const { releases, latestVersion, totalDownloads } = useReleases();
 
   return (
@@ -19,7 +50,7 @@ export const App: React.FC = () => {
       >
         Lewati ke konten utama
       </a>
-      <Navbar />
+      <Navbar latestVersion={latestVersion} />
       <main id="main-content">
         <HeroParallaxStage releases={releases} latestVersion={latestVersion} />
         <ShowcaseAndComparison />
@@ -34,6 +65,24 @@ export const App: React.FC = () => {
       <FooterAndLicense />
     </div>
   );
+};
+
+export const App: React.FC = () => {
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const listenRoute = matchListenRoute(pathname);
+
+  if (listenRoute) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-obsidian" />}>
+        <ListenInvitePage
+          roomCode={listenRoute.roomCode}
+          rawSegment={listenRoute.rawSegment}
+        />
+      </Suspense>
+    );
+  }
+
+  return <LandingPage />;
 };
 
 export default App;

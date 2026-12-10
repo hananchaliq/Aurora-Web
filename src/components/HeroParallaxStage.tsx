@@ -69,7 +69,7 @@ export const HeroParallaxStage: React.FC<HeroParallaxStageProps> = ({
         <div className="min-w-0 lg:col-span-6">
           <p className="mb-4 font-mono text-[12px] tracking-tight text-white/50 sm:text-[12.5px]">
             <a
-              href="#rilis-140"
+              href="#rilis-150"
               className="transition-colors hover:text-white/85"
             >
               Rilis v{latestVersion} / Android, Windows, iOS — lihat pembaruan
@@ -84,8 +84,9 @@ export const HeroParallaxStage: React.FC<HeroParallaxStageProps> = ({
           </h1>
 
           <p className="mt-5 max-w-lg text-[15.5px] leading-[1.65] text-white/68 sm:text-[17px]">
-            Antarmuka kaca cair seragam di Android, Windows, dan iOS. Lengkap dengan Poster 3D AI,
-            12 efek Audio FX DSP, dan lirik sinkron. Seluruh kode sumber terbuka di GitHub.
+            Liquid Glass 1:1 iOS 26, Live Photo 3D dengan bayangan subjek &amp; gerak hidup,
+            Dynamic Island Android, sumber ganda YT Music + Spotify, dan Dengar Bersama lintas
+            3 OS tanpa jeda. Seluruh kode terbuka di GitHub.
           </p>
 
           {/* Primary Platform Download Controls */}

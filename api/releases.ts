@@ -43,7 +43,7 @@ interface PlatformConfig {
   baseline: Omit<PlatformReleaseFeed, 'source'>;
 }
 
-const BASELINE_VERSION = '1.4.0';
+const BASELINE_VERSION = '1.5.0';
 const FETCH_TIMEOUT_MS = 4500;
 const MAX_NOTES_LENGTH = 4000;
 
@@ -66,7 +66,7 @@ const PLATFORM_CONFIGS: readonly PlatformConfig[] = [
       html_url: 'https://github.com/hananchaliq/Aurora-Android/releases/latest',
       publishedAt: null,
       releaseNotes:
-        'Build APK release terkompresi R8, persistensi Audio FX lintas sesi, serta dukungan Crossfade dan Autoplay.',
+        'Dynamic Island sistem ala iPhone 15 Pro, Liquid Glass 1:1 iOS 26 ramah RAM 4–6 GB, Live Photo 3D v2 dengan bayangan subjek & gerak hidup, sumber ganda YT Music + Spotify, Dengar Bersama lintas 3 OS, Sync Streak V2, lirik multi-sumber, swipe gesture, unduh batch playlist, dan auto-update in-app.',
     },
   },
   {
@@ -88,7 +88,7 @@ const PLATFORM_CONFIGS: readonly PlatformConfig[] = [
       html_url: 'https://github.com/hananchaliq/Aurora-Windows/releases/latest',
       publishedAt: null,
       releaseNotes:
-        'FFmpeg terbundel bawaan, opsi Close-to-Tray, tombol cepat playlist dan antrean, serta halaman Settings lengkap.',
+        'Live Photo 3D v2 (ekspor MP4 + paket Live Photo galeri mobile), sumber ganda YT Music + Spotify, Dengar Bersama lintas 3 OS tanpa jeda, Sync Streak & Riwayat V2, lirik multi-sumber, unduh batch playlist, FFmpeg bawaan, dan auto-update in-app.',
     },
   },
   {
@@ -109,7 +109,7 @@ const PLATFORM_CONFIGS: readonly PlatformConfig[] = [
       html_url: 'https://github.com/hananchaliq/Aurora-iOS/releases/latest',
       publishedAt: null,
       releaseNotes:
-        'Audio FX aktif pada streaming normal, optimasi Metal Liquid Glass Dock, serta akurasi statistik pemutaran.',
+        'Liquid Glass 1:1 iOS 26 berbasis Metal, Live Photo 3D v2 dengan bayangan kontak subjek & gerak hidup, sumber ganda YT Music + Spotify, Dengar Bersama lintas 3 OS, Sync Streak & Riwayat V2, lirik multi-sumber, swipe gesture, dan unduh batch playlist.',
     },
   },
 ];

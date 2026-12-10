@@ -175,7 +175,7 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
                     </button>
                   </div>
                   <p className="truncate text-[10.5px] leading-tight text-white/60">
-                    Subjek foto statis, panel lagu 3D melayang.
+                    Bayangan subjek nyata &amp; gerak hidup 3D.
                   </p>
                 </div>
               </div>

@@ -157,8 +157,9 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-white/62 sm:text-[16px]">
             Rilis instan tersedia untuk <strong className="font-medium text-white">Android</strong>{' '}
-            dan <strong className="font-medium text-white">Windows Portable</strong>. Semua berkas
-            diunduh langsung dari GitHub Releases resmi tanpa tautan iklan perantara.
+            dan <strong className="font-medium text-white">Windows Portable</strong>, lengkap dengan
+            auto-update di dalam aplikasi. Semua berkas diunduh langsung dari GitHub Releases resmi
+            tanpa tautan iklan perantara.
           </p>
           <p className="mt-2.5 font-mono text-[12px] tabular-nums text-white/45">
             {totalDownloads > 0

@@ -121,7 +121,7 @@ export const HeroMobileStage: React.FC = () => {
                   </button>
                 </div>
                 <p className="truncate text-[10px] leading-tight text-white/60">
-                  Subjek foto statis, panel lagu 3D melayang.
+                  Bayangan subjek nyata &amp; gerak hidup 3D.
                 </p>
               </div>
             </div>

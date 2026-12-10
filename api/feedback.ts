@@ -170,7 +170,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   ipHits.set(ip, prev);
 
   const contactEmail = process.env.CONTACT_EMAIL;
-  const subject = `[Aurora v1.4.0 • ${category}] dari ${senderName}`;
+  const subject = `[Aurora v1.5.0 • ${category}] dari ${senderName}`;
   const fullBody = [
     `Nama: ${senderName}`,
     `Kategori: ${category}`,

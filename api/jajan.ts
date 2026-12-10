@@ -6,9 +6,9 @@ const MAX_REQ = 15;
 
 const PRESET_MESSAGES: Record<string, string> = {
   cemilan:
-    'Halo Hanan! Gue habis cobain Aurora Music v1.4.0, keren banget gratis & bebas iklan. Mau jajanin cemilan / es teh nih buat semangatin update berikutnya, kirim QRIS / rekeningnya ya!',
+    'Halo Hanan! Gue habis cobain Aurora Music v1.5.0, keren banget gratis & bebas iklan. Mau jajanin cemilan / es teh nih buat semangatin update berikutnya, kirim QRIS / rekeningnya ya!',
   makan:
-    'Halo Hanan! Aurora Music v1.4.0 mantap parah, fitur Poster 3D AI sama Audio FX-nya kepake banget. Gue mau jajanin makan siang / mie nih buat support project Aurora, boleh minta info QRIS / e-wallet-nya?',
+    'Halo Hanan! Aurora Music v1.5.0 mantap parah, fitur Live Photo 3D, Dengar Bersama, sama Audio FX-nya kepake banget. Gue mau jajanin makan siang / mie nih buat support project Aurora, boleh minta info QRIS / e-wallet-nya?',
   support:
     'Halo Hanan! Terima kasih udah bikin Aurora Music bebas iklan dan kodenya transparan. Gue mau ikut support & jajanin developer buat bantu pengembangan rilis selanjutnya, bisa kirim QRIS / e-wallet?',
 };

@@ -5,7 +5,7 @@ import {
   GITHUB_PROFILE_URL,
   OTHER_PROJECTS,
   REFERENCE_CREDITS,
-  RELEASE_HIGHLIGHTS_V140,
+  RELEASE_HIGHLIGHTS_V150,
   TRANSPARENT_REPOS,
 } from '../data/auroraData';
 
@@ -13,26 +13,43 @@ export const TransparencyAndStory: React.FC = () => {
   return (
     <section id="transparansi" className="cv-auto border-t border-white/[0.08] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Editorial v1.4.0 Release Summary (open hairline grid, zero nested boxes) */}
-        <div id="rilis-140" className="mb-14 border-b border-white/10 pb-12 sm:mb-16 sm:pb-14">
+        {/* Editorial v1.5.0 Release Summary (open 2x2 hairline grid, zero nested boxes) */}
+        <span id="rilis-140" className="sr-only" aria-hidden="true" />
+        <div id="rilis-150" className="mb-14 border-b border-white/10 pb-12 sm:mb-16 sm:pb-14">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-[22px] font-bold tracking-[-0.025em] text-white sm:text-[26px]">
+            <h2 className="font-display text-[24px] font-bold tracking-[-0.025em] text-white sm:text-[30px]">
               Yang Baru di v{AURORA_VERSION}
             </h2>
             <span className="font-mono text-[12px] text-white/45">
-              Pembaruan inti lintas platform
+              Rilis besar lintas Android, Windows, iOS &amp; Web
             </span>
           </div>
-          <dl className="mt-6 grid gap-x-10 gap-y-6 border-t border-white/[0.08] pt-6 sm:grid-cols-2 lg:grid-cols-4">
-            {RELEASE_HIGHLIGHTS_V140.map((item) => (
-              <div key={item.platform} className="min-w-0">
-                <dt className="font-mono text-[12px] font-semibold text-white">{item.platform}</dt>
-                <dd className="mt-1.5 text-[13.5px] leading-relaxed text-white/65">
+          <div className="mt-6 grid gap-x-10 gap-y-8 border-t border-white/[0.08] pt-6 md:grid-cols-2">
+            {RELEASE_HIGHLIGHTS_V150.map((item) => (
+              <article key={item.platform} className="min-w-0">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="font-mono text-[13px] font-semibold text-white">
+                    {item.platform}
+                  </h3>
+                  <span className="font-mono text-[11px] text-white/40">v{AURORA_VERSION}</span>
+                </div>
+                <p className="mt-1.5 text-[14px] font-medium leading-relaxed text-white/85">
                   {item.summary}
-                </dd>
-              </div>
+                </p>
+                <ul className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-white/62">
+                  {item.points.map((point) => (
+                    <li key={point} className="flex gap-2.5">
+                      <span
+                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/45"
+                        aria-hidden="true"
+                      />
+                      <span className="min-w-0">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
-          </dl>
+          </div>
         </div>
 
         {/* Why Aurora Was Created + References (open 2-column layout, zero nested cards) */}

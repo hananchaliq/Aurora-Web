@@ -6,12 +6,16 @@ const NAV_LINKS = [
   { href: '#keunggulan', label: 'Fitur' },
   { href: '#unduh', label: 'Unduh' },
   { href: '#ios-sideloadly', label: 'iOS' },
-  { href: '#rilis-140', label: 'Pembaruan' },
+  { href: '#rilis-150', label: 'Pembaruan' },
   { href: '#transparansi', label: 'Kode & Cerita' },
   { href: '#masukan', label: 'Saran' },
 ];
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  latestVersion?: string;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ latestVersion = AURORA_VERSION }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -47,7 +51,7 @@ export const Navbar: React.FC = () => {
             Aurora
           </span>
           <span className="hidden font-mono text-[11.5px] text-white/45 sm:inline">
-            v{AURORA_VERSION}
+            v{latestVersion}
           </span>
         </a>
 

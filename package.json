@@ -1,9 +1,9 @@
 {
   "name": "aurora-web",
   "private": true,
-  "version": "1.4.0",
+  "version": "1.5.0",
   "type": "module",
-  "description": "Official promotional & download website for Aurora Music v1.4.0 (Android, Windows, iOS Sideloadly) — aurora.naan.my.id",
+  "description": "Official promotional, Listen Together relay & download website for Aurora Music v1.5.0 (Android, Windows, iOS Sideloadly) — aurora.naan.my.id",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
