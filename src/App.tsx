@@ -1,5 +1,4 @@
 import React from 'react';
-import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroParallaxStage } from './components/HeroParallaxStage';
 import { ShowcaseAndComparison } from './components/ShowcaseAndComparison';
@@ -10,19 +9,23 @@ import { FooterAndLicense } from './components/FooterAndLicense';
 
 export const App: React.FC = () => {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-obsidian text-white">
-        <Navbar />
-        <main>
-          <HeroParallaxStage />
-          <ShowcaseAndComparison />
-          <DownloadCenter />
-          <TransparencyAndStory />
-          <FeedbackAndJajan />
-        </main>
-        <FooterAndLicense />
-      </div>
-    </MotionConfig>
+    <div className="min-h-screen bg-obsidian text-white">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-[13px] focus:font-bold focus:text-black"
+      >
+        Lewati ke konten utama
+      </a>
+      <Navbar />
+      <main id="main-content">
+        <HeroParallaxStage />
+        <ShowcaseAndComparison />
+        <DownloadCenter />
+        <TransparencyAndStory />
+        <FeedbackAndJajan />
+      </main>
+      <FooterAndLicense />
+    </div>
   );
 };
 

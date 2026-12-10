@@ -8,9 +8,19 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        manualChunks: {
-          motion: ['framer-motion'],
-          icons: ['lucide-react'],
+        // Keep framer-motion strictly inside the lazy desktop chunk (0 KB downloaded on mobile)
+        manualChunks(id) {
+          if (id.includes('node_modules/lucide-react')) {
+            return 'icons';
+          }
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/') ||
+            id.includes('node_modules/scheduler/')
+          ) {
+            return 'react-vendor';
+          }
+          return undefined;
         },
       },
     },

@@ -37,8 +37,11 @@ export const FeedbackAndJajan: React.FC = () => {
   const [feedbackNotice, setFeedbackNotice] = useState<{ ok: boolean; text: string; mailtoUrl?: string } | null>(null);
   const [copiedTikTok, setCopiedTikTok] = useState(false);
   const mountedAtRef = useRef<number>(Date.now());
+  const sectionRef = useRef<HTMLElement>(null);
+  const challengeRequestedRef = useRef<boolean>(false);
 
   const loadChallenge = useCallback(async () => {
+    challengeRequestedRef.current = true;
     try {
       const resp = await fetch('/api/feedback', { method: 'GET', cache: 'no-store' });
       if (!resp.ok) throw new Error('API offline');
@@ -55,9 +58,25 @@ export const FeedbackAndJajan: React.FC = () => {
     }
   }, []);
 
+  // Defer challenge fetch until user scrolls near the feedback section (saves an eager request on mobile load)
   useEffect(() => {
     mountedAtRef.current = Date.now();
-    void loadChallenge();
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      void loadChallenge();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting) && !challengeRequestedRef.current) {
+          void loadChallenge();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [loadChallenge]);
 
   const handleFeedbackSubmit = async (e: React.FormEvent) => {
@@ -180,11 +199,11 @@ export const FeedbackAndJajan: React.FC = () => {
   };
 
   return (
-    <section id="masukan" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-12">
+    <section id="masukan" ref={sectionRef} className="cv-auto relative py-14 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-12">
           {/* LEFT: Protected Feedback (Email Shield + TikTok @rmdhnan_) */}
-          <div className="rounded-[28px] p-6 aurora-glass-strong sm:p-7 lg:col-span-7">
+          <div className="rounded-[24px] p-5 aurora-glass-strong sm:rounded-[28px] sm:p-7 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-[26px] font-bold text-white sm:text-[30px]">
@@ -264,7 +283,7 @@ export const FeedbackAndJajan: React.FC = () => {
                       placeholder="Contoh: Raka"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[14px] text-white placeholder:text-white/35 focus:border-cyan focus:outline-none"
+                      className="w-full rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/35 focus-visible:border-cyan focus-visible:ring-2 focus-visible:ring-cyan/30 focus:outline-none sm:text-[14px]"
                     />
                   </div>
                   <div>
@@ -275,7 +294,7 @@ export const FeedbackAndJajan: React.FC = () => {
                       id="fb-category"
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full rounded-xl border border-white/12 bg-[#0b0d12] px-3.5 py-2.5 text-[14px] text-white focus:border-cyan focus:outline-none"
+                      className="w-full rounded-xl border border-white/12 bg-[#0b0d12] px-3.5 py-2.5 text-[16px] text-white focus-visible:border-cyan focus-visible:ring-2 focus-visible:ring-cyan/30 focus:outline-none sm:text-[14px]"
                     >
                       {FEEDBACK_CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -297,7 +316,7 @@ export const FeedbackAndJajan: React.FC = () => {
                     placeholder="Contoh: Redmi Note 12 / Windows 11 / iPhone 13"
                     value={device}
                     onChange={(e) => setDevice(e.target.value)}
-                    className="w-full rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[14px] text-white placeholder:text-white/35 focus:border-cyan focus:outline-none"
+                    className="w-full rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/35 focus-visible:border-cyan focus-visible:ring-2 focus-visible:ring-cyan/30 focus:outline-none sm:text-[14px]"
                   />
                 </div>
 
@@ -311,10 +330,10 @@ export const FeedbackAndJajan: React.FC = () => {
                     required
                     minLength={10}
                     maxLength={1200}
-                    placeholder="Tulis jujur apa yang sudah enak dan bagian mana yang masih perlu diperbaiki..."
+                    placeholder="Tulis jujur apa yang sudah enak dan bagian mana yang masih perlu diperbaiki…"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full resize-y rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[14px] text-white placeholder:text-white/35 focus:border-cyan focus:outline-none"
+                    className="w-full resize-y rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/35 focus-visible:border-cyan focus-visible:ring-2 focus-visible:ring-cyan/30 focus:outline-none sm:text-[14px]"
                   />
                 </div>
 
@@ -326,7 +345,7 @@ export const FeedbackAndJajan: React.FC = () => {
                       ? `Verifikasi manusia: ${challenge.a} + ${challenge.b} =`
                       : challengeOffline
                         ? 'Verifikasi server aktif saat live di Vercel'
-                        : 'Memuat verifikasi...'}
+                        : 'Memuat verifikasi…'}
                   </label>
                   <input
                     id="fb-math"
@@ -337,7 +356,7 @@ export const FeedbackAndJajan: React.FC = () => {
                     placeholder="?"
                     value={challengeAnswer}
                     onChange={(e) => setChallengeAnswer(e.target.value)}
-                    className="w-20 rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 font-mono text-[14px] text-white focus:border-cyan focus:outline-none disabled:opacity-50"
+                    className="w-20 rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 font-mono text-[16px] text-white focus-visible:border-cyan focus-visible:ring-2 focus-visible:ring-cyan/30 focus:outline-none disabled:opacity-50 sm:text-[14px]"
                   />
                   <button
                     type="button"
@@ -352,6 +371,7 @@ export const FeedbackAndJajan: React.FC = () => {
                 {feedbackNotice && (
                   <div
                     role="status"
+                    aria-live="polite"
                     className={`rounded-xl border px-4 py-3 text-[13.5px] ${
                       feedbackNotice.ok
                         ? 'border-emerald/30 bg-emerald/10 text-mint'
@@ -377,7 +397,7 @@ export const FeedbackAndJajan: React.FC = () => {
                   className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-[14.5px] font-bold text-black transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>{submitting ? 'Memverifikasi & mengirim...' : 'Kirim Saran / Kritik'}</span>
+                  <span>{submitting ? 'Memverifikasi & mengirim…' : 'Kirim Saran / Kritik'}</span>
                 </button>
               </form>
             ) : (
@@ -416,7 +436,7 @@ export const FeedbackAndJajan: React.FC = () => {
           </div>
 
           {/* RIGHT: "Jajanin Hanan" Interactive Support Card */}
-          <aside className="flex flex-col justify-between rounded-[28px] p-6 aurora-glass sm:p-7 lg:col-span-5">
+          <aside className="flex flex-col justify-between rounded-[24px] p-5 aurora-glass sm:rounded-[28px] sm:p-7 lg:col-span-5">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-mint/25 bg-mint/10 px-3 py-1 text-[12px] font-semibold text-mint">
                 <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
@@ -440,7 +460,7 @@ export const FeedbackAndJajan: React.FC = () => {
                       key={preset.id}
                       type="button"
                       onClick={() => setSelectedPreset(preset.id)}
-                      className={`w-full rounded-2xl border p-3.5 text-left transition-all ${
+                      className={`w-full rounded-2xl border p-3.5 text-left transition-colors ${
                         active
                           ? 'border-mint/45 bg-mint/[0.09]'
                           : 'border-white/10 bg-black/30 hover:border-white/20'
@@ -465,7 +485,7 @@ export const FeedbackAndJajan: React.FC = () => {
                   placeholder="Contoh: Semangat bikin update fitur equalizer-nya!"
                   value={jajanNote}
                   onChange={(e) => setJajanNote(e.target.value)}
-                  className="w-full rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[13.5px] text-white placeholder:text-white/35 focus:border-mint focus:outline-none"
+                  className="w-full rounded-xl border border-white/12 bg-black/45 px-3.5 py-2.5 text-[16px] text-white placeholder:text-white/35 focus-visible:border-mint focus-visible:ring-2 focus-visible:ring-mint/30 focus:outline-none sm:text-[13.5px]"
                 />
               </div>
 
@@ -480,7 +500,7 @@ export const FeedbackAndJajan: React.FC = () => {
 
             <div className="mt-5 space-y-2.5">
               {jajanError && (
-                <p className="rounded-xl border border-amber-400/25 bg-amber-400/10 px-3.5 py-2 text-[12.5px] text-amber-200">
+                <p role="status" aria-live="polite" className="rounded-xl border border-amber-400/25 bg-amber-400/10 px-3.5 py-2 text-[12.5px] text-amber-200">
                   {jajanError}
                 </p>
               )}
@@ -492,7 +512,7 @@ export const FeedbackAndJajan: React.FC = () => {
                 className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-emerald px-5 py-3 text-[14.5px] font-bold text-[#05120a] transition-transform hover:scale-[1.015] active:scale-[0.985] disabled:opacity-65"
               >
                 <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
-                <span>{openingWa ? 'Membuka WhatsApp...' : 'Chat WA untuk Jajanin'}</span>
+                <span>{openingWa ? 'Membuka WhatsApp…' : 'Chat WA untuk Jajanin'}</span>
               </button>
 
               <button

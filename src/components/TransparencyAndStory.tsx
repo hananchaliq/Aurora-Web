@@ -10,10 +10,10 @@ import {
 
 export const TransparencyAndStory: React.FC = () => {
   return (
-    <section id="transparansi" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+    <section id="transparansi" className="cv-auto relative py-14 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Honest Early Release Banner */}
-        <div className="mb-14 flex items-start gap-4 rounded-[26px] border border-cyan/25 bg-cyan/[0.06] p-5 sm:p-6">
+        <div className="mb-10 flex items-start gap-3.5 rounded-[22px] border border-cyan/25 bg-cyan/[0.06] p-4 sm:mb-14 sm:gap-4 sm:rounded-[26px] sm:p-6">
           <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-cyan/15 text-cyan">
             <Info className="h-5 w-5" aria-hidden="true" />
           </div>
@@ -33,7 +33,10 @@ export const TransparencyAndStory: React.FC = () => {
         {/* Why Aurora Was Created + References */}
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[38px]">
+            <h2
+              className="font-display text-[26px] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[38px]"
+              style={{ textWrap: 'balance' }}
+            >
               Kenapa Aurora dibuat—dan dari mana referensinya
             </h2>
             <div className="mt-5 space-y-4 text-[15.5px] leading-relaxed text-white/74">
@@ -87,7 +90,7 @@ export const TransparencyAndStory: React.FC = () => {
 
           {/* Transparent References & Inspiration Credits */}
           <div className="lg:col-span-6">
-            <div className="rounded-[26px] p-6 aurora-glass">
+            <div className="rounded-[22px] p-5 aurora-glass sm:rounded-[26px] sm:p-6">
               <h3 className="flex items-center gap-2 font-display text-[20px] font-bold text-white">
                 <BookOpen className="h-5 w-5 text-cyan" aria-hidden="true" />
                 <span>Referensi &amp; Inspirasi Terbuka</span>
@@ -129,7 +132,7 @@ export const TransparencyAndStory: React.FC = () => {
                 href={repo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-[22px] border border-white/10 bg-surface/80 p-5 transition-all hover:border-white/25 hover:bg-elevated/80"
+                className="group flex flex-col justify-between rounded-[20px] border border-white/10 bg-surface p-4 transition-colors hover:border-white/25 hover:bg-elevated sm:rounded-[22px] sm:bg-surface/80 sm:p-5 sm:hover:bg-elevated/80"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

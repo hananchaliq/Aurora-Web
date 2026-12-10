@@ -14,9 +14,35 @@
     overflow-x: clip;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior-y: none;
+    }
+  }
+
   body {
     background-color: #050608;
     overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 88px;
   }
 
   *:focus-visible {
@@ -25,7 +51,7 @@
   }
 }
 
-/* Authentic Aurora Liquid Glass Surface — mirrors our native iOS/Android/Windows material */
+/* Authentic Aurora Liquid Glass Surface — desktop GPU glass */
 .aurora-glass {
   background: linear-gradient(
     145deg,
@@ -65,13 +91,104 @@
     0 12px 36px -14px rgba(0, 0, 0, 0.85);
 }
 
-/* Subtle acoustic grid backdrop strictly scoped to hero depth canvas */
+/* Authentic iPhone 15 Pro Grade-5 Black Titanium Outer Frame (desktop) */
+.iphone15-titanium-shell {
+  background: linear-gradient(
+    145deg,
+    #636872 0%,
+    #2c3038 18%,
+    #181a20 46%,
+    #2f333c 76%,
+    #585d66 100%
+  );
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.75),
+    0 32px 72px -20px rgba(0, 0, 0, 0.95),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+/* Subtle acoustic grid backdrop strictly scoped to desktop hero depth canvas */
 .acoustic-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 25%, transparent 100%);
+}
+
+/* Lightweight GPU-only waveform pulse for Desktop Dynamic Island Live Activity */
+@keyframes aurora-eq {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.aurora-eq-bar {
+  transform-origin: bottom;
+  animation: aurora-eq 1.15s ease-in-out infinite;
+}
+
+.aurora-eq-1 {
+  animation-delay: 0ms;
+}
+
+.aurora-eq-2 {
+  animation-delay: 180ms;
+}
+
+.aurora-eq-3 {
+  animation-delay: 360ms;
+}
+
+.aurora-eq-4 {
+  animation-delay: 520ms;
+}
+
+/* Defer layout/paint of offscreen below-the-fold sections for rapid initial render */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+}
+
+/* =========================================================================
+   MOBILE PERFORMANCE MODE (< 768px)
+   Strip expensive GPU backdrop-filter blurs, deep multi-layer shadows, and
+   continuous ambient keyframes so mobile phones render & scroll at full FPS.
+   ========================================================================= */
+@media (max-width: 767px) {
+  .aurora-glass {
+    background: #0d1017;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: none;
+  }
+
+  .aurora-glass-strong {
+    background: #10141d;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: none;
+  }
+
+  .aurora-dock {
+    background: rgba(11, 13, 19, 0.96);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  .aurora-eq-bar {
+    animation: none;
+    transform: none;
+  }
 }
 
 /* Respect prefers-reduced-motion */
