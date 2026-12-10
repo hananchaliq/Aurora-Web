@@ -6,8 +6,11 @@ import { DownloadCenter } from './components/DownloadCenter';
 import { TransparencyAndStory } from './components/TransparencyAndStory';
 import { FeedbackAndJajan } from './components/FeedbackAndJajan';
 import { FooterAndLicense } from './components/FooterAndLicense';
+import { useReleases } from './hooks/useReleases';
 
 export const App: React.FC = () => {
+  const { releases, latestVersion, totalDownloads } = useReleases();
+
   return (
     <div className="min-h-screen bg-obsidian text-white">
       <a
@@ -18,9 +21,13 @@ export const App: React.FC = () => {
       </a>
       <Navbar />
       <main id="main-content">
-        <HeroParallaxStage />
+        <HeroParallaxStage releases={releases} latestVersion={latestVersion} />
         <ShowcaseAndComparison />
-        <DownloadCenter />
+        <DownloadCenter
+          releases={releases}
+          latestVersion={latestVersion}
+          totalDownloads={totalDownloads}
+        />
         <TransparencyAndStory />
         <FeedbackAndJajan />
       </main>

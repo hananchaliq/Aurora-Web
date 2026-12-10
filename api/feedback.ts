@@ -18,8 +18,12 @@ function getClientIp(req: VercelRequest): string {
   return req.socket?.remoteAddress || 'unknown';
 }
 
+// Ephemeral per-process fallback secret (only used if FEEDBACK_HMAC_SECRET env var is unset)
+const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
+
 function getSecret(): string {
-  return process.env.FEEDBACK_HMAC_SECRET || 'aurora-v130-shield-fallback-secret';
+  const configured = process.env.FEEDBACK_HMAC_SECRET?.trim();
+  return configured && configured.length > 0 ? configured : EPHEMERAL_FALLBACK_SECRET;
 }
 
 function signChallenge(a: number, b: number, exp: number): string {
@@ -50,12 +54,22 @@ function sanitizeMultiline(raw: unknown, maxLen: number): string {
 function isAllowedOrigin(req: VercelRequest): boolean {
   const origin = req.headers.origin;
   if (!origin) return true; // same-origin / server curl
-  return (
-    origin === 'https://aurora.naan.my.id' ||
-    origin.endsWith('.vercel.app') ||
-    origin.startsWith('http://localhost:') ||
-    origin.startsWith('http://127.0.0.1:')
-  );
+  try {
+    const parsed = new URL(origin);
+    if (parsed.protocol === 'https:') {
+      return (
+        parsed.hostname === 'aurora.naan.my.id' ||
+        parsed.hostname === 'aurora-web.vercel.app' ||
+        (parsed.hostname.startsWith('aurora-web-') && parsed.hostname.endsWith('.vercel.app'))
+      );
+    }
+    if (parsed.protocol === 'http:') {
+      return parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
+    }
+    return false;
+  } catch {
+    return false;
+  }
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -156,7 +170,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   ipHits.set(ip, prev);
 
   const contactEmail = process.env.CONTACT_EMAIL;
-  const subject = `[Aurora v1.3.0 • ${category}] dari ${senderName}`;
+  const subject = `[Aurora v1.4.0 • ${category}] dari ${senderName}`;
   const fullBody = [
     `Nama: ${senderName}`,
     `Kategori: ${category}`,

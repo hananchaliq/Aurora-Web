@@ -1,7 +1,13 @@
 import React, { Suspense, lazy, useMemo, useRef } from 'react';
 import { Download, Monitor, Smartphone } from 'lucide-react';
-import { AURORA_VERSION, DOWNLOAD_RELEASES } from '../data/auroraData';
+import {
+  AURORA_VERSION,
+  DOWNLOAD_RELEASES,
+  type DownloadRelease,
+  type PlatformId,
+} from '../data/auroraData';
 import { useIsMobile } from '../hooks/useIsMobile';
+import { detectVisitorOS } from '../utils/detectOS';
 import { HeroMobileStage } from './HeroMobileStage';
 import { IPhone15ProFrame } from './IPhone15ProFrame';
 
@@ -32,21 +38,25 @@ const DesktopStageFallback: React.FC = () => (
   </div>
 );
 
-function detectVisitorOS(): 'android' | 'windows' | 'ios' {
-  if (typeof navigator === 'undefined') return 'android';
-  const ua = navigator.userAgent.toLowerCase();
-  if (ua.includes('android')) return 'android';
-  if (ua.includes('iphone') || ua.includes('ipad') || ua.includes('ipod')) return 'ios';
-  if (ua.includes('windows')) return 'windows';
-  return 'android';
+interface HeroParallaxStageProps {
+  releases?: Record<PlatformId, DownloadRelease>;
+  latestVersion?: string;
 }
 
-export const HeroParallaxStage: React.FC = () => {
+export const HeroParallaxStage: React.FC<HeroParallaxStageProps> = ({
+  releases = DOWNLOAD_RELEASES,
+  latestVersion = AURORA_VERSION,
+}) => {
   const sectionRef = useRef<HTMLElement>(null);
   const isMobile = useIsMobile();
   const detectedOS = useMemo(() => detectVisitorOS(), []);
+  const isIosVisitor = detectedOS === 'ios';
   const primaryRelease =
-    detectedOS === 'windows' ? DOWNLOAD_RELEASES.windows : DOWNLOAD_RELEASES.android;
+    detectedOS === 'windows' ? releases.windows : releases.android;
+  const primaryHref = isIosVisitor ? '#ios-sideloadly' : primaryRelease.directUrl;
+  const primaryLabel = isIosVisitor
+    ? 'Pasang di iPhone (Sideloadly)'
+    : `Unduh ${primaryRelease.platform}${primaryRelease.sizeLabel ? ` (${primaryRelease.sizeLabel})` : ''}`;
 
   return (
     <section
@@ -56,9 +66,14 @@ export const HeroParallaxStage: React.FC = () => {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
         {/* Left: Editorial Value Proposition & Direct Platform CTA */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <p className="mb-4 font-mono text-[12px] tracking-tight text-white/50 sm:text-[12.5px]">
-            Rilis v{AURORA_VERSION} / Android, Windows, iOS
+            <a
+              href="#rilis-140"
+              className="transition-colors hover:text-white/85"
+            >
+              Rilis v{latestVersion} / Android, Windows, iOS — lihat pembaruan
+            </a>
           </p>
 
           <h1
@@ -76,17 +91,15 @@ export const HeroParallaxStage: React.FC = () => {
           {/* Primary Platform Download Controls */}
           <div className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <a
-              href={primaryRelease.directUrl}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-6 py-3 text-[14.5px] font-semibold text-[#060709] transition-colors hover:bg-white/90 sm:w-auto sm:text-[15px]"
+              href={primaryHref}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3 text-center text-[14.5px] font-semibold text-[#060709] transition-colors hover:bg-white/90 sm:w-auto sm:px-6 sm:text-[15px]"
             >
-              {primaryRelease.id === 'windows' ? (
+              {!isIosVisitor && primaryRelease.id === 'windows' ? (
                 <Monitor className="h-4 w-4 shrink-0" aria-hidden="true" />
               ) : (
                 <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
               )}
-              <span>
-                Unduh {primaryRelease.platform} ({primaryRelease.sizeLabel})
-              </span>
+              <span>{primaryLabel}</span>
             </a>
 
             <a
@@ -122,7 +135,7 @@ export const HeroParallaxStage: React.FC = () => {
         </div>
 
         {/* Right: Lite iPhone 15 Pro on Mobile | Lazy-Loaded 3-Phone Stage on Desktop */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           {isMobile ? (
             <HeroMobileStage />
           ) : (

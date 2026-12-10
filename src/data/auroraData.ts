@@ -1,14 +1,20 @@
-export const AURORA_VERSION = '1.3.0';
+export const AURORA_VERSION = '1.4.0';
 export const AURORA_DOMAIN = 'aurora.naan.my.id';
 export const TIKTOK_HANDLE = '@rmdhnan_';
 export const TIKTOK_URL = 'https://www.tiktok.com/@rmdhnan_';
 export const GITHUB_PROFILE_URL = 'https://github.com/hananchaliq';
 
+export type PlatformId = 'android' | 'windows' | 'ios';
+
 export interface DownloadRelease {
-  id: 'android' | 'windows' | 'ios';
+  id: PlatformId;
   platform: string;
+  version: string;
   fileName: string;
   sizeLabel: string;
+  sizeBytes?: number;
+  downloadCount?: number;
+  publishedAt?: string | null;
   requirement: string;
   installType: string;
   directUrl: string;
@@ -19,22 +25,25 @@ export interface DownloadRelease {
   steps: string[];
 }
 
-export const DOWNLOAD_RELEASES: Record<'android' | 'windows' | 'ios', DownloadRelease> = {
+export const DOWNLOAD_RELEASES: Record<PlatformId, DownloadRelease> = {
   android: {
     id: 'android',
     platform: 'Android',
-    fileName: 'Aurora-Android-v1.3.0.apk',
-    sizeLabel: '97.2 MB',
+    version: AURORA_VERSION,
+    fileName: `Aurora-Android-v${AURORA_VERSION}.apk`,
+    sizeLabel: '',
+    sizeBytes: 0,
+    downloadCount: 0,
+    publishedAt: null,
     requirement: 'Android 8.0+ (ARM64 / ARMv7)',
-    installType: 'APK resmi langsung pasang',
-    directUrl:
-      'https://github.com/hananchaliq/Aurora-Android/releases/download/v1.3.0/Aurora-Android-v1.3.0.apk',
-    releasePageUrl: 'https://github.com/hananchaliq/Aurora-Android/releases/tag/v1.3.0',
+    installType: 'APK release resmi (R8)',
+    directUrl: `https://github.com/hananchaliq/Aurora-Android/releases/download/v${AURORA_VERSION}/Aurora-Android-v${AURORA_VERSION}.apk`,
+    releasePageUrl: 'https://github.com/hananchaliq/Aurora-Android/releases/latest',
     repoUrl: 'https://github.com/hananchaliq/Aurora-Android',
-    sha256: 'a459f9b6f852248c0d64c92104ec407957b3cf0660e7a1b3ca19a8142d16ad25',
+    sha256: '',
     recommended: true,
     steps: [
-      'Unduh file Aurora-Android-v1.3.0.apk dari tombol di atas.',
+      `Unduh file Aurora-Android-v${AURORA_VERSION}.apk dari tombol di atas.`,
       'Buka file APK dan izinkan "Instal aplikasi tidak dikenal" bila diminta Android.',
       'Jalankan Aurora. Login akun YouTube Music bersifat opsional untuk sinkronisasi playlist.',
     ],
@@ -42,34 +51,40 @@ export const DOWNLOAD_RELEASES: Record<'android' | 'windows' | 'ios', DownloadRe
   windows: {
     id: 'windows',
     platform: 'Windows',
-    fileName: 'Aurora-Windows-1.3.0-Portable.exe',
-    sizeLabel: '79.9 MB',
+    version: AURORA_VERSION,
+    fileName: `Aurora-Windows-${AURORA_VERSION}-Portable.exe`,
+    sizeLabel: '',
+    sizeBytes: 0,
+    downloadCount: 0,
+    publishedAt: null,
     requirement: 'Windows 10 / 11 (64-bit x64)',
-    installType: 'Portable EXE tanpa instalasi',
-    directUrl:
-      'https://github.com/hananchaliq/Aurora-Windows/releases/download/v1.3.0/Aurora-Windows-1.3.0-Portable.exe',
-    releasePageUrl: 'https://github.com/hananchaliq/Aurora-Windows/releases/tag/v1.3.0',
+    installType: 'Portable EXE tanpa instalasi (FFmpeg bawaan)',
+    directUrl: `https://github.com/hananchaliq/Aurora-Windows/releases/download/v${AURORA_VERSION}/Aurora-Windows-${AURORA_VERSION}-Portable.exe`,
+    releasePageUrl: 'https://github.com/hananchaliq/Aurora-Windows/releases/latest',
     repoUrl: 'https://github.com/hananchaliq/Aurora-Windows',
-    sha256: '346173c94b8c1db9936530072c5770e07e60c61d53530131531c165ba0826941',
+    sha256: '',
     recommended: true,
     steps: [
-      'Unduh Aurora-Windows-1.3.0-Portable.exe ke folder pilihan Anda.',
+      `Unduh Aurora-Windows-${AURORA_VERSION}-Portable.exe ke folder pilihan Anda.`,
       'Klik dua kali untuk membuka. Jika muncul peringatan Windows SmartScreen (karena belum memakai sertifikat EV berbayar), pilih "More info" lalu "Run anyway".',
-      'Siap dipakai lengkap dengan 12 Audio FX WebAudio DSP dan Poster 3D Studio.',
+      'Siap dipakai lengkap dengan FFmpeg bawaan, 12 Audio FX WebAudio DSP, dan Poster 3D Studio.',
     ],
   },
   ios: {
     id: 'ios',
     platform: 'iOS (Sideloadly)',
+    version: AURORA_VERSION,
     fileName: 'Aurora-unsigned.ipa',
-    sizeLabel: '4.1 MB',
+    sizeLabel: '',
+    sizeBytes: 0,
+    downloadCount: 0,
+    publishedAt: null,
     requirement: 'iOS 17.0+ (memerlukan PC/Mac + Sideloadly)',
     installType: 'Unsigned IPA via Apple ID gratis',
-    directUrl:
-      'https://github.com/hananchaliq/Aurora-iOS/releases/download/v1.3.0/Aurora-unsigned.ipa',
-    releasePageUrl: 'https://github.com/hananchaliq/Aurora-iOS/releases/tag/v1.3.0',
+    directUrl: `https://github.com/hananchaliq/Aurora-iOS/releases/download/v${AURORA_VERSION}/Aurora-unsigned.ipa`,
+    releasePageUrl: 'https://github.com/hananchaliq/Aurora-iOS/releases/latest',
     repoUrl: 'https://github.com/hananchaliq/Aurora-iOS',
-    sha256: '8ad8d0da852ca3e44d895ea58163aa4890114b2fd0c3c2b125373c6bd56edcaf',
+    sha256: '',
     steps: [
       'Unduh Aurora-unsigned.ipa di PC atau Mac, lalu pasang Sideloadly dari sideloadly.io.',
       'Hubungkan iPhone via USB, tarik file .ipa ke Sideloadly, masukkan Apple ID, lalu klik Start.',
@@ -77,6 +92,34 @@ export const DOWNLOAD_RELEASES: Record<'android' | 'windows' | 'ios', DownloadRe
     ],
   },
 };
+
+export interface ReleaseHighlight {
+  platform: string;
+  summary: string;
+}
+
+export const RELEASE_HIGHLIGHTS_V140: ReleaseHighlight[] = [
+  {
+    platform: 'Android',
+    summary:
+      'Build APK release terkompresi R8, pengaturan Audio FX tersimpan permanen lintas sesi, serta transisi Crossfade dan Autoplay.',
+  },
+  {
+    platform: 'Windows',
+    summary:
+      'FFmpeg terbundel bawaan tanpa instalasi manual, opsi Close-to-Tray, tombol cepat playlist dan antrean, serta menu Settings lengkap.',
+  },
+  {
+    platform: 'iOS',
+    summary:
+      'Audio FX aktif saat streaming normal, optimasi performa Metal Liquid Glass Dock, serta peningkatan akurasi statistik putar.',
+  },
+  {
+    platform: 'Web',
+    summary:
+      'Deteksi otomatis tombol pasang iPhone lewat Sideloadly dan sinkronisasi versi serta tautan rilis langsung dari GitHub Releases.',
+  },
+];
 
 export interface ShowcaseSlide {
   id: string;
@@ -261,14 +304,14 @@ export const JAJAN_PRESETS = [
     label: 'Traktir Cemilan / Es Teh',
     hint: 'Biar makin semangat fixing bug',
     preview:
-      'Halo Hanan! Gue habis cobain Aurora Music v1.3.0, keren banget gratis & bebas iklan. Mau jajanin cemilan / es teh nih buat semangatin update berikutnya, kirim QRIS / rekeningnya ya!',
+      'Halo Hanan! Gue habis cobain Aurora Music v1.4.0, keren banget gratis & bebas iklan. Mau jajanin cemilan / es teh nih buat semangatin update berikutnya, kirim QRIS / rekeningnya ya!',
   },
   {
     id: 'makan',
     label: 'Traktir Makan / Mie',
     hint: 'Support tenaga ngoding rilis selanjutnya',
     preview:
-      'Halo Hanan! Aurora Music v1.3.0 mantap parah, fitur Poster 3D AI sama Audio FX-nya kepake banget. Gue mau jajanin makan siang / mie nih buat support project Aurora, boleh minta info QRIS / e-wallet-nya?',
+      'Halo Hanan! Aurora Music v1.4.0 mantap parah, fitur Poster 3D AI sama Audio FX-nya kepake banget. Gue mau jajanin makan siang / mie nih buat support project Aurora, boleh minta info QRIS / e-wallet-nya?',
   },
   {
     id: 'support',

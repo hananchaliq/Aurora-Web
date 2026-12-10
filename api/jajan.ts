@@ -6,9 +6,9 @@ const MAX_REQ = 15;
 
 const PRESET_MESSAGES: Record<string, string> = {
   cemilan:
-    'Halo Hanan! Gue habis cobain Aurora Music v1.3.0, keren banget gratis & bebas iklan. Mau jajanin cemilan / es teh nih buat semangatin update berikutnya, kirim QRIS / rekeningnya ya!',
+    'Halo Hanan! Gue habis cobain Aurora Music v1.4.0, keren banget gratis & bebas iklan. Mau jajanin cemilan / es teh nih buat semangatin update berikutnya, kirim QRIS / rekeningnya ya!',
   makan:
-    'Halo Hanan! Aurora Music v1.3.0 mantap parah, fitur Poster 3D AI sama Audio FX-nya kepake banget. Gue mau jajanin makan siang / mie nih buat support project Aurora, boleh minta info QRIS / e-wallet-nya?',
+    'Halo Hanan! Aurora Music v1.4.0 mantap parah, fitur Poster 3D AI sama Audio FX-nya kepake banget. Gue mau jajanin makan siang / mie nih buat support project Aurora, boleh minta info QRIS / e-wallet-nya?',
   support:
     'Halo Hanan! Terima kasih udah bikin Aurora Music bebas iklan dan kodenya transparan. Gue mau ikut support & jajanin developer buat bantu pengembangan rilis selanjutnya, bisa kirim QRIS / e-wallet?',
 };
@@ -32,12 +32,22 @@ function sanitizeNote(raw: unknown): string {
 function isAllowedOrigin(req: VercelRequest): boolean {
   const origin = req.headers.origin;
   if (!origin) return true;
-  return (
-    origin === 'https://aurora.naan.my.id' ||
-    origin.endsWith('.vercel.app') ||
-    origin.startsWith('http://localhost:') ||
-    origin.startsWith('http://127.0.0.1:')
-  );
+  try {
+    const parsed = new URL(origin);
+    if (parsed.protocol === 'https:') {
+      return (
+        parsed.hostname === 'aurora.naan.my.id' ||
+        parsed.hostname === 'aurora-web.vercel.app' ||
+        (parsed.hostname.startsWith('aurora-web-') && parsed.hostname.endsWith('.vercel.app'))
+      );
+    }
+    if (parsed.protocol === 'http:') {
+      return parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
+    }
+    return false;
+  } catch {
+    return false;
+  }
 }
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
@@ -49,6 +59,11 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
 
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Gunakan tombol di halaman untuk membuka chat.' });
+  }
+
+  const contentType = String(req.headers['content-type'] || '').toLowerCase();
+  if (!contentType.includes('application/json')) {
+    return res.status(415).json({ ok: false, error: 'Format permintaan tidak didukung.' });
   }
 
   const ip = getClientIp(req);

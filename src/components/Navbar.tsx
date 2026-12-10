@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { href: '#keunggulan', label: 'Fitur' },
   { href: '#unduh', label: 'Unduh' },
   { href: '#ios-sideloadly', label: 'iOS' },
+  { href: '#rilis-140', label: 'Pembaruan' },
   { href: '#transparansi', label: 'Kode & Cerita' },
   { href: '#masukan', label: 'Saran' },
 ];

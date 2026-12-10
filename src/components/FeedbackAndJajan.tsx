@@ -9,7 +9,7 @@ import {
   RefreshCw,
   Send,
 } from 'lucide-react';
-import { JAJAN_PRESETS, TIKTOK_HANDLE, TIKTOK_URL } from '../data/auroraData';
+import { AURORA_VERSION, JAJAN_PRESETS, TIKTOK_HANDLE, TIKTOK_URL } from '../data/auroraData';
 
 interface ChallengePayload {
   a: number;
@@ -140,7 +140,7 @@ export const FeedbackAndJajan: React.FC = () => {
     }
   };
 
-  const tiktokTemplate = `Halo Hanan! [${category} | Aurora v1.3.0]\nPerangkat: ${device || 'Android / Windows / iOS'}\nPesan: ${message || '(tulis saran atau kendala di sini)'}`;
+  const tiktokTemplate = `Halo Hanan! [${category} | Aurora v${AURORA_VERSION}]\nPerangkat: ${device || 'Android / Windows / iOS'}\nPesan: ${message || '(tulis saran atau kendala di sini)'}`;
 
   const handleCopyTikTokTemplate = async () => {
     try {

@@ -5,6 +5,7 @@ import {
   GITHUB_PROFILE_URL,
   OTHER_PROJECTS,
   REFERENCE_CREDITS,
+  RELEASE_HIGHLIGHTS_V140,
   TRANSPARENT_REPOS,
 } from '../data/auroraData';
 
@@ -12,16 +13,26 @@ export const TransparencyAndStory: React.FC = () => {
   return (
     <section id="transparansi" className="cv-auto border-t border-white/[0.08] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Honest Early Release Editorial Note (calm left hairline, no loud cyan box) */}
-        <div className="mb-14 max-w-3xl border-l-2 border-white/25 pl-4 sm:mb-16 sm:pl-5">
-          <p className="text-[14.5px] font-semibold text-white sm:text-[15.5px]">
-            Catatan rilis awal v{AURORA_VERSION}
-          </p>
-          <p className="mt-1.5 text-[14px] leading-relaxed text-white/68 sm:text-[14.5px]">
-            Sebagai rilis tahap awal yang dikerjakan mandiri, masih mungkin ada bug kecil di tipe
-            HP atau PC tertentu maupun respons jaringan yang belum sempurna. Laporan bug dan saran
-            Anda sangat membantu untuk perbaikan di pembaruan berikutnya.
-          </p>
+        {/* Editorial v1.4.0 Release Summary (open hairline grid, zero nested boxes) */}
+        <div id="rilis-140" className="mb-14 border-b border-white/10 pb-12 sm:mb-16 sm:pb-14">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-display text-[22px] font-bold tracking-[-0.025em] text-white sm:text-[26px]">
+              Yang Baru di v{AURORA_VERSION}
+            </h2>
+            <span className="font-mono text-[12px] text-white/45">
+              Pembaruan inti lintas platform
+            </span>
+          </div>
+          <dl className="mt-6 grid gap-x-10 gap-y-6 border-t border-white/[0.08] pt-6 sm:grid-cols-2 lg:grid-cols-4">
+            {RELEASE_HIGHLIGHTS_V140.map((item) => (
+              <div key={item.platform} className="min-w-0">
+                <dt className="font-mono text-[12px] font-semibold text-white">{item.platform}</dt>
+                <dd className="mt-1.5 text-[13.5px] leading-relaxed text-white/65">
+                  {item.summary}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         {/* Why Aurora Was Created + References (open 2-column layout, zero nested cards) */}
