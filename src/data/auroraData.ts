@@ -1,4 +1,5 @@
 export const AURORA_VERSION = '1.5.0';
+export const AURORA_WINDOWS_VERSION = '1.5.2';
 export const AURORA_DOMAIN = 'aurora.naan.my.id';
 export const TIKTOK_HANDLE = '@rmdhnan_';
 export const TIKTOK_URL = 'https://www.tiktok.com/@rmdhnan_';
@@ -51,21 +52,21 @@ export const DOWNLOAD_RELEASES: Record<PlatformId, DownloadRelease> = {
   windows: {
     id: 'windows',
     platform: 'Windows',
-    version: AURORA_VERSION,
-    fileName: `Aurora-Windows-${AURORA_VERSION}-Portable.exe`,
+    version: AURORA_WINDOWS_VERSION,
+    fileName: `Aurora-Windows-${AURORA_WINDOWS_VERSION}-Portable.exe`,
     sizeLabel: '',
     sizeBytes: 0,
     downloadCount: 0,
     publishedAt: null,
     requirement: 'Windows 10 / 11 (64-bit x64)',
     installType: 'Portable EXE tanpa instalasi (FFmpeg bawaan + Auto-Update)',
-    directUrl: `https://github.com/hananchaliq/Aurora-Windows/releases/download/v${AURORA_VERSION}/Aurora-Windows-${AURORA_VERSION}-Portable.exe`,
+    directUrl: `https://github.com/hananchaliq/Aurora-Windows/releases/download/v${AURORA_WINDOWS_VERSION}/Aurora-Windows-${AURORA_WINDOWS_VERSION}-Portable.exe`,
     releasePageUrl: 'https://github.com/hananchaliq/Aurora-Windows/releases/latest',
     repoUrl: 'https://github.com/hananchaliq/Aurora-Windows',
     sha256: '',
     recommended: true,
     steps: [
-      `Unduh Aurora-Windows-${AURORA_VERSION}-Portable.exe ke folder pilihan Anda.`,
+      `Unduh Aurora-Windows-${AURORA_WINDOWS_VERSION}-Portable.exe ke folder pilihan Anda.`,
       'Klik dua kali untuk membuka. Jika muncul peringatan Windows SmartScreen (karena belum memakai sertifikat EV berbayar), pilih "More info" lalu "Run anyway".',
       'Siap dipakai lengkap dengan FFmpeg bawaan, Dengar Bersama lintas OS, Live Photo 3D (MP4 + paket galeri mobile), dan 12 Audio FX.',
     ],
@@ -114,12 +115,12 @@ export const RELEASE_HIGHLIGHTS_V150: ReleaseHighlight[] = [
   {
     platform: 'Windows',
     summary:
-      'Live Photo 3D MP4 & paket galeri mobile, Dengar Bersama lintas OS, dan auto-update langsung di aplikasi.',
+      'v1.5.2: Perbaikan stream & anti-bot YouTube Music (sesi webRemix + youtubei.js decipher), Live Photo 3D MP4 & paket galeri mobile, serta Dengar Bersama lintas OS.',
     points: [
+      'v1.5.2: Pemutaran & unduhan audio kini membawa sesi login YouTube Music (webRemix + cookie) dengan fallback youtubei.js decipher agar lolos blokir anti-bot.',
       'Ekspor Live Photo 3D v2 ke video MP4 mulus sekaligus paket Live Photo (.jpg + .mov) siap putar di iPhone & Android.',
       'Dengar Bersama lintas 3 OS via Relay Internet & LAN WebSocket dengan koreksi tempo mikro tanpa patah.',
-      'Sumber ganda YT Music + katalog Spotify, Sync Streak & Riwayat V2 terkompresi, serta unduh batch playlist.',
-      'Lirik multi-sumber tervalidasi, kontrol swipe/shortcut cepat, FFmpeg bawaan, dan cek pembaruan otomatis in-app.',
+      'Sumber ganda YT Music + katalog Spotify, Sync Streak & Riwayat V2 terkompresi, unduh batch playlist, serta cek pembaruan otomatis in-app.',
     ],
   },
   {
