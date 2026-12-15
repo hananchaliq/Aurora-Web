@@ -126,10 +126,10 @@ export const ShowcaseAndComparison: React.FC = () => {
             className="font-display text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-[40px]"
             style={{ textWrap: 'balance' }}
           >
-            Fitur utama Aurora v{AURORA_VERSION}
+            Fitur unggulan Aurora Music
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-white/62 sm:text-[16px]">
-            Pilih salah satu modul di bawah untuk melihat tangkapan layar dan hasil render asli.
+            Pilih salah satu fitur di bawah ini untuk melihat tampilan asli aplikasinya.
           </p>
         </div>
 
@@ -259,11 +259,11 @@ export const ShowcaseAndComparison: React.FC = () => {
               className="font-display text-[26px] font-bold tracking-[-0.025em] text-white sm:text-[34px]"
               style={{ textWrap: 'balance' }}
             >
-              Bedanya Aurora dengan opsi lain
+              Kenapa pilih Aurora Music?
             </h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-white/62">
-              Perbandingan singkat antara Aurora v{AURORA_VERSION}, layanan streaming versi gratis
-              beriklan, dan aplikasi mod pihak ketiga yang kodenya tertutup.
+              Perbandingan singkat antara Aurora Music, layanan streaming gratis yang banyak iklan,
+              dan aplikasi mod tidak resmi.
             </p>
           </div>
 

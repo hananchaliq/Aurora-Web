@@ -1,7 +1,6 @@
 import React, { Suspense, lazy, useMemo, useRef } from 'react';
 import { Download, Monitor, Smartphone } from 'lucide-react';
 import {
-  AURORA_VERSION,
   DOWNLOAD_RELEASES,
   type DownloadRelease,
   type PlatformId,
@@ -18,20 +17,16 @@ const DesktopStageFallback: React.FC = () => (
   <div className="relative mx-auto flex min-h-[600px] items-center justify-center">
     <div className="w-[274px] lg:w-[286px]">
       <IPhone15ProFrame size="md" dynamicIsland="now-playing" showStatusBar showHomeIndicator>
-        <div className="flex h-full w-full flex-col bg-[#050608]">
-          <div className="h-[5.6%] shrink-0 bg-[#050608]" />
-          <div className="relative aspect-[9/16] w-full shrink-0 overflow-hidden bg-surface">
-            <img
-              src="/media/live-photo-poster.webp"
-              alt="Preview Live Photo 3D Aurora Music"
-              width={720}
-              height={1280}
-              loading="eager"
-              fetchPriority="high"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="flex-1 bg-[#06070a]" />
+        <div className="relative h-full w-full overflow-hidden bg-[#050608]">
+          <img
+            src="/media/live-photo-poster.webp"
+            alt="Preview Live Photo 3D Aurora Music"
+            width={720}
+            height={1280}
+            loading="eager"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
         </div>
       </IPhone15ProFrame>
     </div>
@@ -45,7 +40,6 @@ interface HeroParallaxStageProps {
 
 export const HeroParallaxStage: React.FC<HeroParallaxStageProps> = ({
   releases = DOWNLOAD_RELEASES,
-  latestVersion = AURORA_VERSION,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const isMobile = useIsMobile();
@@ -72,7 +66,7 @@ export const HeroParallaxStage: React.FC<HeroParallaxStageProps> = ({
               href="#rilis-150"
               className="transition-colors hover:text-white/85"
             >
-              Rilis v{latestVersion} / Android, Windows, iOS — lihat pembaruan
+              Android &amp; iOS v{releases.android.version} • Windows v{releases.windows.version} — lihat pembaruan
             </a>
           </p>
 
@@ -80,13 +74,13 @@ export const HeroParallaxStage: React.FC<HeroParallaxStageProps> = ({
             className="font-display text-[36px] font-bold leading-[1.04] tracking-[-0.035em] text-white sm:text-[54px] lg:text-[62px]"
             style={{ textWrap: 'balance' }}
           >
-            Pemutar musik Liquid Glass. Gratis penuh, tanpa iklan.
+            Dengar musik bebas iklan. Gratis penuh.
           </h1>
 
           <p className="mt-5 max-w-lg text-[15.5px] leading-[1.65] text-white/68 sm:text-[17px]">
-            Liquid Glass 1:1 iOS 26, Live Photo 3D dengan bayangan subjek &amp; gerak hidup,
-            Dynamic Island Android, sumber ganda YT Music + Spotify, dan Dengar Bersama lintas
-            3 OS tanpa jeda. Seluruh kode terbuka di GitHub.
+            Tampilan kaca bening yang ringan di Android, iPhone, dan Windows. Lengkap dengan
+            Live Photo 3D, Dynamic Island, cari lagu dari YT Music &amp; Spotify, lirik karaoke,
+            serta dengar bareng teman tanpa jeda.
           </p>
 
           {/* Primary Platform Download Controls */}

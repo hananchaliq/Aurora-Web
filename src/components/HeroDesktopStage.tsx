@@ -79,7 +79,7 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="absolute left-0 top-14 w-[192px] -rotate-6 lg:w-[206px]"
           >
-            <IPhone15ProFrame size="sm" dynamicIsland="none">
+            <IPhone15ProFrame size="sm" dynamicIsland="idle">
               <img
                 src="/media/screen-beranda.webp"
                 alt="Tampilan Beranda Aurora Music dengan Liquid Glass Loupe"
@@ -100,7 +100,7 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
             transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="absolute right-0 bottom-8 w-[192px] rotate-6 lg:w-[206px]"
           >
-            <IPhone15ProFrame size="sm" dynamicIsland="none">
+            <IPhone15ProFrame size="sm" dynamicIsland="idle">
               <img
                 src="/media/screen-player.webp"
                 alt="Pemutar penuh Aurora Music dengan lirik sinkron dan 12 Audio FX"
@@ -128,35 +128,34 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
               showStatusBar
               showHomeIndicator
             >
-              <div className="flex h-full w-full flex-col bg-[#050608]">
-                <div className="h-[5.6%] shrink-0 bg-[#050608]" />
-
-                <div className="relative aspect-[9/16] w-full shrink-0 overflow-hidden bg-surface">
-                  {shouldPlayVideo ? (
-                    <video
-                      src="/media/live-photo-3d.mp4"
-                      poster="/media/live-photo-poster.webp"
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      aria-label="Preview Live Photo 3D Aurora Music dengan panel kaca melayang di belakang subjek foto"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <img
-                      src="/media/live-photo-poster.webp"
-                      alt="Preview Live Photo 3D Aurora Music dengan panel kaca melayang di belakang subjek foto"
-                      width={720}
-                      height={1280}
-                      loading="eager"
-                      fetchPriority="high"
-                      className="h-full w-full object-cover"
-                    />
-                  )}
-                </div>
-
-                <div className="flex flex-1 flex-col justify-start gap-1 bg-[#06070a] px-3.5 pt-2 pb-5">
+              <div className="relative h-full w-full overflow-hidden bg-[#050608]">
+                {shouldPlayVideo ? (
+                  <video
+                    src="/media/live-photo-3d.mp4"
+                    poster="/media/live-photo-poster.webp"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    aria-label="Preview Live Photo 3D Aurora Music dengan panel kaca melayang di belakang subjek foto"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src="/media/live-photo-poster.webp"
+                    alt="Preview Live Photo 3D Aurora Music dengan panel kaca melayang di belakang subjek foto"
+                    width={720}
+                    height={1280}
+                    loading="eager"
+                    fetchPriority="high"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                )}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[14%] bg-gradient-to-b from-black/60 via-black/20 to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end gap-1 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-3.5 pt-8 pb-5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10.5px] font-semibold text-white/90">
                       Live Photo 3D <span className="font-mono text-white/45">v{AURORA_VERSION}</span>

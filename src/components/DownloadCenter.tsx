@@ -7,7 +7,6 @@ import {
   Smartphone,
 } from 'lucide-react';
 import {
-  AURORA_VERSION,
   DOWNLOAD_RELEASES,
   SIDELOADLY_CONS,
   SIDELOADLY_PROS,
@@ -125,7 +124,6 @@ interface DownloadCenterProps {
 
 export const DownloadCenter: React.FC<DownloadCenterProps> = ({
   releases = DOWNLOAD_RELEASES,
-  latestVersion = AURORA_VERSION,
   totalDownloads = 0,
 }) => {
   const ios = releases.ios;
@@ -153,13 +151,15 @@ export const DownloadCenter: React.FC<DownloadCenterProps> = ({
             className="font-display text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-[40px]"
             style={{ textWrap: 'balance' }}
           >
-            Unduh Aurora Music v{latestVersion}
+            Unduh Aurora Music
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-white/62 sm:text-[16px]">
-            Rilis instan tersedia untuk <strong className="font-medium text-white">Android</strong>{' '}
-            dan <strong className="font-medium text-white">Windows Portable</strong>, lengkap dengan
-            auto-update di dalam aplikasi. Semua berkas diunduh langsung dari GitHub Releases resmi
-            tanpa tautan iklan perantara.
+            Pilih perangkat yang kamu pakai di bawah ini untuk{' '}
+            <strong className="font-medium text-white">Android</strong>,{' '}
+            <strong className="font-medium text-white">Windows</strong>, atau{' '}
+            <strong className="font-medium text-white">iPhone</strong>. Semua aplikasi mendapat
+            notif pembaruan otomatis jika ada versi baru dan diunduh langsung dari GitHub resmi
+            tanpa iklan.
           </p>
           <p className="mt-2.5 font-mono text-[12px] tabular-nums text-white/45">
             {totalDownloads > 0
