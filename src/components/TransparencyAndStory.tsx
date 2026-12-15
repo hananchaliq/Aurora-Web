@@ -2,6 +2,7 @@ import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import {
   AURORA_VERSION,
+  AURORA_WINDOWS_VERSION,
   GITHUB_PROFILE_URL,
   OTHER_PROJECTS,
   REFERENCE_CREDITS,
@@ -18,20 +19,22 @@ export const TransparencyAndStory: React.FC = () => {
         <div id="rilis-150" className="mb-14 border-b border-white/10 pb-12 sm:mb-16 sm:pb-14">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-display text-[24px] font-bold tracking-[-0.025em] text-white sm:text-[30px]">
-              Yang Baru di v{AURORA_VERSION}
+              Pembaruan Aplikasi Terbaru
             </h2>
-            <span className="font-mono text-[12px] text-white/45">
-              Rilis besar lintas Android, Windows, iOS &amp; Web
+            <span className="font-mono text-[12px] text-white/55">
+              Android v{AURORA_VERSION} • Windows v{AURORA_WINDOWS_VERSION} • iOS v{AURORA_VERSION}
             </span>
           </div>
-          <div className="mt-6 grid gap-x-10 gap-y-8 border-t border-white/[0.08] pt-6 md:grid-cols-2">
+          <div className="mt-6 grid gap-x-8 gap-y-8 border-t border-white/[0.08] pt-6 md:grid-cols-3">
             {RELEASE_HIGHLIGHTS_V150.map((item) => (
               <article key={item.platform} className="min-w-0">
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-mono text-[13px] font-semibold text-white">
                     {item.platform}
                   </h3>
-                  <span className="font-mono text-[11px] text-white/40">v{AURORA_VERSION}</span>
+                  <span className="rounded-full border border-white/15 bg-white/[0.05] px-2 py-0.5 font-mono text-[11px] text-white/80">
+                    v{item.version}
+                  </span>
                 </div>
                 <p className="mt-1.5 text-[14px] font-medium leading-relaxed text-white/85">
                   {item.summary}

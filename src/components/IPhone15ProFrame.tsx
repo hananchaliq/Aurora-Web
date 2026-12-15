@@ -1,7 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
-export type DynamicIslandVariant = 'idle' | 'now-playing';
+export type DynamicIslandVariant = 'idle' | 'now-playing' | 'none';
 export type IPhoneFrameSize = 'sm' | 'md' | 'lg';
+
+function formatRealTimeClock(): string {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
 
 interface IPhone15ProFrameProps {
   children: React.ReactNode;
@@ -141,9 +148,19 @@ export const IPhone15ProFrame: React.FC<IPhone15ProFrameProps> = ({
   className = '',
 }) => {
   const [expanded, setExpanded] = useState(false);
+  const [clockText, setClockText] = useState<string>(() => formatRealTimeClock());
   const s = SIZE_STYLES[size];
+  const showIsland = dynamicIsland !== 'none';
   const isNowPlaying = dynamicIsland === 'now-playing';
-  const canInteract = interactiveIsland && !lite;
+  const canInteract = interactiveIsland && showIsland;
+
+  useEffect(() => {
+    if (!showStatusBar) return;
+    const id = window.setInterval(() => {
+      setClockText(formatRealTimeClock());
+    }, 15_000);
+    return () => window.clearInterval(id);
+  }, [showStatusBar]);
 
   const outerTitaniumClass = lite
     ? 'bg-[#343840] border border-white/15 shadow-lg'
@@ -204,15 +221,15 @@ export const IPhone15ProFrame: React.FC<IPhone15ProFrameProps> = ({
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between px-[5.5%] pt-[1.8%] pb-1"
               >
-                <span className={`font-sans font-semibold tracking-tight text-white ${s.statusText}`}>
-                  9:41
+                <span className={`font-sans font-semibold tabular-nums tracking-tight text-white ${s.statusText}`}>
+                  {clockText}
                 </span>
                 <IOSStatusIcons className={s.statusIconScale} />
               </div>
             )}
 
             {/* Authentic iPhone 15 Pro Dynamic Island */}
-            {canInteract ? (
+            {showIsland && (canInteract ? (
               <button
                 type="button"
                 onClick={() => setExpanded((v) => !v)}
@@ -222,9 +239,9 @@ export const IPhone15ProFrame: React.FC<IPhone15ProFrameProps> = ({
                     ? 'Tutup Live Activity Dynamic Island'
                     : `Buka Live Activity Dynamic Island: ${nowPlayingTitle}`
                 }
-                className={`absolute left-1/2 z-20 -translate-x-1/2 overflow-hidden bg-black text-left ring-1 ring-white/[0.11] transition-[width,height,border-radius,padding] duration-300 ease-out focus-visible:ring-2 focus-visible:ring-cyan ${
+                className={`absolute left-1/2 z-20 -translate-x-1/2 overflow-hidden bg-black text-left ring-1 ring-white/[0.14] transition-[width,height,border-radius,padding] duration-300 ease-[cubic-bezier(0.22,1.15,0.36,1)] will-change-[width,height] focus-visible:ring-2 focus-visible:ring-cyan ${
                   expanded
-                    ? 'top-[1.15%] flex h-[11.2%] w-[90%] items-center justify-between gap-2.5 rounded-[22px] px-3 shadow-[0_14px_34px_-8px_rgba(0,0,0,0.95)]'
+                    ? 'top-[1.15%] flex h-[11.2%] w-[88%] items-center justify-between gap-2.5 rounded-[22px] px-3 shadow-[0_14px_34px_-8px_rgba(0,0,0,0.95)]'
                     : `${s.islandTop} flex ${s.islandHeight} ${isNowPlaying ? s.islandLiveW : s.islandIdleW} items-center justify-between rounded-full px-[2.4%]`
                 }`}
               >
@@ -318,7 +335,7 @@ export const IPhone15ProFrame: React.FC<IPhone15ProFrameProps> = ({
                   )}
                 </div>
               </div>
-            )}
+            ))}
 
             {/* Screen Content */}
             {children}

@@ -96,6 +96,7 @@ export const DOWNLOAD_RELEASES: Record<PlatformId, DownloadRelease> = {
 
 export interface ReleaseHighlight {
   platform: string;
+  version: string;
   summary: string;
   points: string[];
 }
@@ -103,45 +104,38 @@ export interface ReleaseHighlight {
 export const RELEASE_HIGHLIGHTS_V150: ReleaseHighlight[] = [
   {
     platform: 'Android',
+    version: AURORA_VERSION,
     summary:
-      'Dynamic Island sistem ala iPhone 15 Pro, Liquid Glass 1:1 iOS 26 hemat RAM, dan Live Photo 3D v2.',
+      'Dynamic Island ala iPhone 15 Pro, tampilan kaca jernih hemat RAM, dan Live Photo 3D yang lebih nyata.',
     points: [
-      'Dynamic Island mengambang lintas aplikasi dengan waveform reaktif bass + kartu kontrol ekspansi.',
-      'Liquid Glass Dock 1:1 iOS 26 dengan lensa loupe jernih, dispersi RGB, dan 0% GPU saat diam (ramah RAM 4–6 GB).',
-      'Live Photo 3D + bayangan subjek nyata, gerak hidup halus, cutout AI presisi, dan watermark permanen.',
-      'Sumber ganda YT Music + katalog Spotify, Dengar Bersama 3 OS tanpa jeda, Sync Streak V2, lirik multi-sumber, swipe gesture, unduh batch playlist, dan auto-update in-app.',
+      'Dynamic Island tetap muncul di atas layar HP meski kamu keluar dari aplikasi, lengkap dengan kontrol lagu.',
+      'Tampilan menu bawah kaca jernih & ringan dipakai (lancar di HP RAM 4–6 GB tanpa bikin lemot).',
+      'Live Photo 3D dengan bayangan subjek asli, gerak hidup halus, potongan AI rapi, dan watermark Aurora.',
+      'Cari lagu dari YT Music & Spotify, Dengar Bersama teman tanpa jeda, lirik karaoke, serta unduh playlist sekaligus.',
     ],
   },
   {
     platform: 'Windows',
+    version: AURORA_WINDOWS_VERSION,
     summary:
-      'v1.5.2: Perbaikan stream & anti-bot YouTube Music (sesi webRemix + youtubei.js decipher), Live Photo 3D MP4 & paket galeri mobile, serta Dengar Bersama lintas OS.',
+      'Perbaikan putar & unduh lagu saat login YT Music, Live Photo 3D siap kirim ke HP, dan Dengar Bersama.',
     points: [
-      'v1.5.2: Pemutaran & unduhan audio kini membawa sesi login YouTube Music (webRemix + cookie) dengan fallback youtubei.js decipher agar lolos blokir anti-bot.',
-      'Ekspor Live Photo 3D v2 ke video MP4 mulus sekaligus paket Live Photo (.jpg + .mov) siap putar di iPhone & Android.',
-      'Dengar Bersama lintas 3 OS via Relay Internet & LAN WebSocket dengan koreksi tempo mikro tanpa patah.',
-      'Sumber ganda YT Music + katalog Spotify, Sync Streak & Riwayat V2 terkompresi, unduh batch playlist, serta cek pembaruan otomatis in-app.',
+      'Pemutaran & unduhan lagu kini lebih lancar dan bebas blokir saat kamu masuk dengan akun YouTube Music.',
+      'Bisa buat Live Photo 3D versi video MP4 sekaligus paket foto gerak (.jpg + .mov) untuk diputar di iPhone & Android.',
+      'Dengar Bersama teman lintas Android, iOS & Windows secara langsung tanpa putus-putus.',
+      'Cari lagu YT Music & Spotify, buat playlist sendiri, sinkron streak otomatis, dan notif update langsung di aplikasi.',
     ],
   },
   {
     platform: 'iOS',
+    version: AURORA_VERSION,
     summary:
-      'Shader Metal Liquid Glass 1:1 iOS 26, Live Photo 3D v2 dengan bayangan subjek, dan Sync V2 penuh.',
+      'Tampilan kaca halus khas iOS, Live Photo 3D dengan bayangan nyata, dan sinkronisasi penuh antar perangkat.',
     points: [
-      'Liquid Glass Dock 1:1 iOS 26 di Metal dengan refraksi lensa bening, pendar kromatik bezel, dan pegas natural.',
-      'Live Photo 3D v2 dengan bayangan kontak subjek asli, gerak paralaks hidup, dan segmentasi Apple Vision presisi.',
-      'Sumber ganda YT Music + katalog Spotify, Dengar Bersama 3 OS (deep link aurora-sync://), dan Sync Streak & Riwayat V2.',
-      'Lirik multi-sumber tervalidasi, swipe gesture pemutar, unduh batch playlist, serta notifikasi update in-app.',
-    ],
-  },
-  {
-    platform: 'Web',
-    summary:
-      'Relay serverless Dengar Bersama lintas OS dan tautan undangan ruang langsung di aurora.naan.my.id.',
-    points: [
-      'Endpoint relay /api/listen dengan cap waktu server NTP untuk sinkronisasi tanpa jeda di Android, Windows, dan iOS.',
-      'Halaman undangan langsung /listen/AUR-XXXX yang menampilkan lagu aktif, jumlah pendengar, dan tombol buka di Aurora.',
-      'Feed rilis otomatis v1.5.0 di /api/releases untuk pembaruan in-app dan tautan unduhan resmi GitHub.',
+      'Menu bawah kaca bening yang mulus disentuh dan responsif saat digeser.',
+      'Live Photo 3D dengan bayangan subjek asli, gerak halus, dan potongan foto otomatis yang rapi.',
+      'Cari lagu YT Music & Spotify, Dengar Bersama teman lewat tautan undangan, dan sinkron streak & riwayat lagu.',
+      'Lirik karaoke multi-sumber, geser cepat di daftar lagu, unduh playlist sekaligus, dan info update otomatis.',
     ],
   },
 ];

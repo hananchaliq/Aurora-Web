@@ -79,7 +79,7 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="absolute left-0 top-14 w-[192px] -rotate-6 lg:w-[206px]"
           >
-            <IPhone15ProFrame size="sm" dynamicIsland="idle">
+            <IPhone15ProFrame size="sm" dynamicIsland="none">
               <img
                 src="/media/screen-beranda.webp"
                 alt="Tampilan Beranda Aurora Music dengan Liquid Glass Loupe"
@@ -100,7 +100,7 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
             transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="absolute right-0 bottom-8 w-[192px] rotate-6 lg:w-[206px]"
           >
-            <IPhone15ProFrame size="sm" dynamicIsland="idle">
+            <IPhone15ProFrame size="sm" dynamicIsland="none">
               <img
                 src="/media/screen-player.webp"
                 alt="Pemutar penuh Aurora Music dengan lirik sinkron dan 12 Audio FX"

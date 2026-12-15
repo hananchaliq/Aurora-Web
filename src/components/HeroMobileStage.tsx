@@ -62,7 +62,8 @@ export const HeroMobileStage: React.FC = () => {
         <IPhone15ProFrame
           size="md"
           lite
-          dynamicIsland={activeTab === 'live3d' || activeTab === 'player' ? 'now-playing' : 'idle'}
+          dynamicIsland={activeTab === 'live3d' || activeTab === 'player' ? 'now-playing' : 'none'}
+          interactiveIsland={activeTab === 'live3d' || activeTab === 'player'}
           showStatusBar={activeTab === 'live3d'}
           showHomeIndicator={activeTab === 'live3d'}
         >
