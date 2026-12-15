@@ -27,36 +27,36 @@ export const ShowcaseAndComparison: React.FC = () => {
     if (isPosterVideo) {
       const shouldPlay = liteMode ? mobileVideoPlaying : !desktopVideoPaused;
       return (
-        <div className="flex h-full w-full flex-col bg-[#050608]">
-          <div className="h-[5.6%] shrink-0 bg-[#050608]" />
+        <div className="relative h-full w-full overflow-hidden bg-[#050608]">
+          {shouldPlay ? (
+            <video
+              key="showcase-video"
+              src={activeSlide.mediaSrc}
+              poster={activeSlide.posterSrc}
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-label={activeSlide.title}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <img
+              src={activeSlide.posterSrc ?? '/media/live-photo-poster.webp'}
+              alt={activeSlide.title}
+              width={720}
+              height={1280}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[14%] bg-gradient-to-b from-black/60 via-black/20 to-transparent"
+          />
 
-          <div className="relative aspect-[9/16] w-full shrink-0 overflow-hidden bg-[#0c0e13]">
-            {shouldPlay ? (
-              <video
-                key="showcase-video"
-                src={activeSlide.mediaSrc}
-                poster={activeSlide.posterSrc}
-                autoPlay
-                loop
-                muted
-                playsInline
-                aria-label={activeSlide.title}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <img
-                src={activeSlide.posterSrc ?? '/media/live-photo-poster.webp'}
-                alt={activeSlide.title}
-                width={720}
-                height={1280}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            )}
-          </div>
-
-          <div className="flex flex-1 flex-col justify-start gap-1 bg-[#06070a] px-3.5 pt-2 pb-5">
+          <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end gap-1 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-3.5 pt-8 pb-5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[10.5px] font-semibold text-white/90">
                 Live Photo 3D <span className="font-mono text-white/45">v{AURORA_VERSION}</span>
@@ -167,6 +167,7 @@ export const ShowcaseAndComparison: React.FC = () => {
                 size="md"
                 lite
                 dynamicIsland={showNowPlayingIsland ? 'now-playing' : 'idle'}
+                interactiveIsland={showNowPlayingIsland}
                 showStatusBar={isPosterVideo}
                 showHomeIndicator={isPosterVideo}
               >

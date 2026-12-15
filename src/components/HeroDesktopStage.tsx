@@ -77,7 +77,7 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 top-14 w-[192px] -rotate-6 lg:w-[206px]"
+            className="isolate z-0 absolute left-0 top-14 w-[192px] -rotate-6 lg:w-[206px]"
           >
             <IPhone15ProFrame size="sm" dynamicIsland="idle">
               <img
@@ -98,7 +98,7 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 bottom-8 w-[192px] rotate-6 lg:w-[206px]"
+            className="isolate z-0 absolute right-0 bottom-8 w-[192px] rotate-6 lg:w-[206px]"
           >
             <IPhone15ProFrame size="sm" dynamicIsland="idle">
               <img
@@ -119,7 +119,7 @@ const HeroDesktopStage: React.FC<HeroDesktopStageProps> = ({ sectionRef }) => {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-[274px] lg:w-[286px]"
+            className="isolate relative z-20 w-[274px] lg:w-[286px]"
           >
             <IPhone15ProFrame
               size="md"

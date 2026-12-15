@@ -196,7 +196,7 @@ export const IPhone15ProFrame: React.FC<IPhone15ProFrameProps> = ({
         >
           {/* Super Retina XDR Display Viewport — Exact 493:1065 (9:19.44) iPhone 15 Pro Ratio */}
           <div
-            className={`relative aspect-[493/1065] w-full overflow-hidden ${s.screenRadius} bg-[#050608] ring-1 ring-white/[0.05]`}
+            className={`isolate relative aspect-[493/1065] w-full overflow-hidden ${s.screenRadius} bg-[#050608] ring-1 ring-white/[0.05]`}
           >
             {/* Optional Authentic iOS Status Bar (used for full-bleed poster media without built-in status bar) */}
             {showStatusBar && (
