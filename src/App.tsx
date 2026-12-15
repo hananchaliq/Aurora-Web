@@ -62,7 +62,7 @@ const LandingPage: React.FC = () => {
         <TransparencyAndStory />
         <FeedbackAndJajan />
       </main>
-      <FooterAndLicense />
+      <FooterAndLicense latestVersion={latestVersion} />
     </div>
   );
 };

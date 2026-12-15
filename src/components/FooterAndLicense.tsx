@@ -34,7 +34,9 @@ Copyright (c) 2026 Hanan (@hananchaliq) — Aurora Music (https://${AURORA_DOMAI
    Pemasangan iOS via Sideloadly dilakukan secara sukarela menggunakan Apple ID
    pribadi pengguna.`;
 
-export const FooterAndLicense: React.FC = () => {
+export const FooterAndLicense: React.FC<{ latestVersion?: string }> = ({
+  latestVersion = AURORA_VERSION,
+}) => {
   const [licenseOpen, setLicenseOpen] = useState(false);
 
   useEffect(() => {
@@ -65,7 +67,7 @@ export const FooterAndLicense: React.FC = () => {
                 <div className="font-display text-[16px] font-bold text-white" translate="no">
                   Aurora Music{' '}
                   <span className="font-mono text-[12px] font-normal text-white/45">
-                    v{AURORA_VERSION}
+                    v{latestVersion}
                   </span>
                 </div>
                 <div className="text-[12.5px] text-white/45">{AURORA_DOMAIN}</div>
