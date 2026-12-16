@@ -1,4 +1,4 @@
-export const AURORA_VERSION = '1.5.0';
+export const AURORA_VERSION = '1.5.1';
 export const AURORA_WINDOWS_VERSION = '1.5.3';
 export const AURORA_DOMAIN = 'aurora.naan.my.id';
 export const TIKTOK_HANDLE = '@rmdhnan_';
@@ -109,7 +109,7 @@ export const RELEASE_HIGHLIGHTS_V150: ReleaseHighlight[] = [
       'Dynamic Island ala iPhone 15 Pro, tampilan kaca jernih hemat RAM, dan Live Photo 3D yang lebih nyata.',
     points: [
       'Dynamic Island tetap muncul di atas layar HP meski kamu keluar dari aplikasi, lengkap dengan kontrol lagu.',
-      'Tampilan menu bawah kaca jernih & ringan dipakai (lancar di HP RAM 4–6 GB tanpa bikin lemot).',
+      'Tampilan menu bawah & mini-player kaca jernih super mulus saat di-scroll tanpa patah-patah (ramah RAM 4–6 GB).',
       'Live Photo 3D dengan bayangan subjek asli, gerak hidup halus, potongan AI rapi, dan watermark Aurora.',
       'Cari lagu dari YT Music & Spotify, Dengar Bersama teman tanpa jeda, lirik karaoke, serta unduh playlist sekaligus.',
     ],
@@ -132,7 +132,7 @@ export const RELEASE_HIGHLIGHTS_V150: ReleaseHighlight[] = [
     summary:
       'Tampilan kaca halus khas iOS, Live Photo 3D dengan bayangan nyata, dan sinkronisasi penuh antar perangkat.',
     points: [
-      'Menu bawah kaca bening yang mulus disentuh dan responsif saat digeser.',
+      'Menu bawah & mini-player kaca native 120Hz yang super mulus saat di-scroll tanpa patah-patah atau efek air berlebihan.',
       'Live Photo 3D dengan bayangan subjek asli, gerak halus, dan potongan foto otomatis yang rapi.',
       'Cari lagu YT Music & Spotify, Dengar Bersama teman lewat tautan undangan, dan sinkron streak & riwayat lagu.',
       'Lirik karaoke multi-sumber, geser cepat di daftar lagu, unduh playlist sekaligus, dan info update otomatis.',
