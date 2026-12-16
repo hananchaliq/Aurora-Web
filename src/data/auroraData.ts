@@ -1,5 +1,5 @@
 export const AURORA_VERSION = '1.5.0';
-export const AURORA_WINDOWS_VERSION = '1.5.2';
+export const AURORA_WINDOWS_VERSION = '1.5.3';
 export const AURORA_DOMAIN = 'aurora.naan.my.id';
 export const TIKTOK_HANDLE = '@rmdhnan_';
 export const TIKTOK_URL = 'https://www.tiktok.com/@rmdhnan_';
@@ -118,9 +118,9 @@ export const RELEASE_HIGHLIGHTS_V150: ReleaseHighlight[] = [
     platform: 'Windows',
     version: AURORA_WINDOWS_VERSION,
     summary:
-      'Perbaikan putar & unduh lagu saat login YT Music, Live Photo 3D siap kirim ke HP, dan Dengar Bersama.',
+      'Pemutaran lagu lancar untuk akun login maupun tamu, Live Photo 3D siap kirim ke HP, dan Dengar Bersama.',
     points: [
-      'Pemutaran & unduhan lagu kini lebih lancar dan bebas blokir saat kamu masuk dengan akun YouTube Music.',
+      'Pemutaran & unduhan lagu kini langsung jalan mulus baik saat login YouTube Music maupun tanpa login, dilengkapi pemulihan stream otomatis.',
       'Bisa buat Live Photo 3D versi video MP4 sekaligus paket foto gerak (.jpg + .mov) untuk diputar di iPhone & Android.',
       'Dengar Bersama teman lintas Android, iOS & Windows secara langsung tanpa putus-putus.',
       'Cari lagu YT Music & Spotify, buat playlist sendiri, sinkron streak otomatis, dan notif update langsung di aplikasi.',
