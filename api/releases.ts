@@ -43,7 +43,7 @@ interface PlatformConfig {
   baseline: Omit<PlatformReleaseFeed, 'source'>;
 }
 
-const BASELINE_VERSION = '1.5.0';
+const BASELINE_VERSION = '1.6.0';
 const FETCH_TIMEOUT_MS = 4500;
 const MAX_NOTES_LENGTH = 4000;
 

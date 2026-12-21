@@ -1,5 +1,5 @@
-export const AURORA_VERSION = '1.5.1';
-export const AURORA_WINDOWS_VERSION = '1.5.3';
+export const AURORA_VERSION = '1.6.0';
+export const AURORA_WINDOWS_VERSION = '1.6.0';
 export const AURORA_DOMAIN = 'aurora.naan.my.id';
 export const TIKTOK_HANDLE = '@rmdhnan_';
 export const TIKTOK_URL = 'https://www.tiktok.com/@rmdhnan_';
@@ -106,36 +106,36 @@ export const RELEASE_HIGHLIGHTS_V150: ReleaseHighlight[] = [
     platform: 'Android',
     version: AURORA_VERSION,
     summary:
-      'Dynamic Island ala iPhone 15 Pro, tampilan kaca jernih hemat RAM, dan Live Photo 3D yang lebih nyata.',
+      'Putar lagu tanpa jeda saat main game atau scroll sosmed, Acak Pintar sesuai suasana lagu, dan menu kaca lentur 1:1 iOS.',
     points: [
-      'Dynamic Island tetap muncul di atas layar HP meski kamu keluar dari aplikasi, lengkap dengan kontrol lagu.',
-      'Tampilan menu bawah & mini-player kaca jernih super mulus saat di-scroll tanpa patah-patah (ramah RAM 4–6 GB).',
-      'Live Photo 3D dengan bayangan subjek asli, gerak hidup halus, potongan AI rapi, dan watermark Aurora.',
-      'Cari lagu dari YT Music & Spotify, Dengar Bersama teman tanpa jeda, lirik karaoke, serta unduh playlist sekaligus.',
+      'Musik tetap jalan tanpa ke-pause sendiri saat main game, scroll TikTok/Instagram, atau pindah aplikasi, plus suara mengecil halus saat jeda ala Spotify.',
+      'Acak Pintar kini benar-benar paham suasana & tema lagu (Phonk, Galau, Santai, Anime, dll) tanpa memutar lagu itu-itu saja.',
+      'Menu bawah & mini-player kaca makin lentur seperti WhatsApp/Instagram iOS dengan tampilan lebih bersih, font nyaman dibaca, dan tetap ringan di RAM 4–6 GB.',
+      'Pustaka jauh lebih lengkap (cari di pustaka, tab Artis, sematkan playlist, daftar mingguan/bulanan asli) serta lirik karaoke jauh lebih akurat & bisa atur jeda waktu.',
     ],
   },
   {
     platform: 'Windows',
     version: AURORA_WINDOWS_VERSION,
     summary:
-      'Pemutaran lagu lancar untuk akun login maupun tamu, Live Photo 3D siap kirim ke HP, dan Dengar Bersama.',
+      'Transisi lagu super halus dengan jeda mengecil ala Spotify, Acak Pintar sesuai mood, Pustaka lebih kaya, dan lirik sinkron presisi.',
     points: [
-      'Pemutaran & unduhan lagu kini langsung jalan mulus baik saat login YouTube Music maupun tanpa login, dilengkapi pemulihan stream otomatis.',
-      'Bisa buat Live Photo 3D versi video MP4 sekaligus paket foto gerak (.jpg + .mov) untuk diputar di iPhone & Android.',
-      'Dengar Bersama teman lintas Android, iOS & Windows secara langsung tanpa putus-putus.',
-      'Cari lagu YT Music & Spotify, buat playlist sendiri, sinkron streak otomatis, dan notif update langsung di aplikasi.',
+      'Suara mengecil perlahan saat pause dan naik halus saat lanjut putar ala Spotify, bebas jeda saat ganti lagu, dan tetap lancar meski aplikasi diperkecil ke tray.',
+      'Acak Pintar membaca suasana & genre lagu tanpa mengulang lagu yang itu-itu saja, plus perbaikan penuh antrean, ulangi lagu, dan putar otomatis.',
+      'Tampilan lebih bersih dengan huruf setajam Instagram/Threads, sidebar langsung ke Lagu Disukai/Offline/Riwayat, dan Pustaka baru lengkap dengan tab Artis & pencarian.',
+      'Lirik tersimpan di perangkat agar langsung muncul, dukungan lirik sinkron bawaan YT Music, serta pengatur geser waktu lirik (-0,2s / +0,2s).',
     ],
   },
   {
     platform: 'iOS',
     version: AURORA_VERSION,
     summary:
-      'Tampilan kaca halus khas iOS, Live Photo 3D dengan bayangan nyata, dan sinkronisasi penuh antar perangkat.',
+      'Pemutaran jauh lebih cepat & antikeluh, musik tetap jalan di aplikasi lain, navigasi kaca elastis ala WhatsApp/IG, dan Pustaka lebih mewah.',
     points: [
-      'Menu bawah & mini-player kaca native 120Hz yang super mulus saat di-scroll tanpa patah-patah atau efek air berlebihan.',
-      'Live Photo 3D dengan bayangan subjek asli, gerak halus, dan potongan foto otomatis yang rapi.',
-      'Cari lagu YT Music & Spotify, Dengar Bersama teman lewat tautan undangan, dan sinkron streak & riwayat lagu.',
-      'Lirik karaoke multi-sumber, geser cepat di daftar lagu, unduh playlist sekaligus, dan info update otomatis.',
+      'Perbaikan besar mesin putar iOS: lagu terbuka jauh lebih cepat, lebih banyak lagu langsung bisa diputar, dan otomatis lanjut lancar dengan suara jeda halus ala Spotify.',
+      'Bisa tetap dengar musik tanpa ke-pause saat scroll TikTok, Instagram, atau main game, dengan pemulihan suara otomatis selesai telepon.',
+      'Menu bawah & mini-player kaca makin elastis dan nyaman seperti WhatsApp/Instagram iOS, font SF Pro tajam enak dibaca, bebas tombol berantakan.',
+      'Acak Pintar paham suasana lagu, Pustaka makin kaya (pencarian, tab Artis, sematkan playlist), serta sinkronisasi lirik lebih mulus dengan pengatur timing.',
     ],
   },
 ];
@@ -339,14 +339,14 @@ export const JAJAN_PRESETS = [
     label: 'Traktir Cemilan / Es Teh',
     hint: 'Biar makin semangat fixing bug',
     preview:
-      'Halo Hanan! Gue habis cobain Aurora Music v1.5.0, keren banget gratis & bebas iklan. Mau jajanin cemilan / es teh nih buat semangatin update berikutnya, kirim QRIS / rekeningnya ya!',
+      'Halo Hanan! Gue habis cobain Aurora Music v1.6.0, keren banget gratis & bebas iklan. Mau jajanin cemilan / es teh nih buat semangatin update berikutnya, kirim QRIS / rekeningnya ya!',
   },
   {
     id: 'makan',
     label: 'Traktir Makan / Mie',
     hint: 'Support tenaga ngoding rilis selanjutnya',
     preview:
-      'Halo Hanan! Aurora Music v1.5.0 mantap parah, fitur Live Photo 3D, Dengar Bersama, sama Audio FX-nya kepake banget. Gue mau jajanin makan siang / mie nih buat support project Aurora, boleh minta info QRIS / e-wallet-nya?',
+      'Halo Hanan! Aurora Music v1.6.0 mantap parah, fitur Live Photo 3D, Dengar Bersama, sama Audio FX-nya kepake banget. Gue mau jajanin makan siang / mie nih buat support project Aurora, boleh minta info QRIS / e-wallet-nya?',
   },
   {
     id: 'support',
