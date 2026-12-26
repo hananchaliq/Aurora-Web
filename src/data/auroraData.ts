@@ -1,5 +1,5 @@
-export const AURORA_VERSION = '1.6.0';
-export const AURORA_WINDOWS_VERSION = '1.6.0';
+export const AURORA_VERSION = '1.6.1';
+export const AURORA_WINDOWS_VERSION = '1.6.1';
 export const AURORA_DOMAIN = 'aurora.naan.my.id';
 export const TIKTOK_HANDLE = '@rmdhnan_';
 export const TIKTOK_URL = 'https://www.tiktok.com/@rmdhnan_';
@@ -110,7 +110,7 @@ export const RELEASE_HIGHLIGHTS_V150: ReleaseHighlight[] = [
     points: [
       'Musik tetap jalan tanpa ke-pause sendiri saat main game, scroll TikTok/Instagram, atau pindah aplikasi, plus suara mengecil halus saat jeda ala Spotify.',
       'Acak Pintar kini benar-benar paham suasana & tema lagu (Phonk, Galau, Santai, Anime, dll) tanpa memutar lagu itu-itu saja.',
-      'Menu bawah & mini-player kaca makin lentur seperti WhatsApp/Instagram iOS dengan tampilan lebih bersih, font nyaman dibaca, dan tetap ringan di RAM 4–6 GB.',
+      'Menu bawah & mini-player kaca makin lentur seperti WhatsApp/Instagram iOS dengan tampilan lebih bersih, bebas pop-up shuffle yang mengganggu, dan tetap ringan di RAM 4–6 GB.',
       'Pustaka jauh lebih lengkap (cari di pustaka, tab Artis, sematkan playlist, daftar mingguan/bulanan asli) serta lirik karaoke jauh lebih akurat & bisa atur jeda waktu.',
     ],
   },
@@ -120,10 +120,10 @@ export const RELEASE_HIGHLIGHTS_V150: ReleaseHighlight[] = [
     summary:
       'Transisi lagu super halus dengan jeda mengecil ala Spotify, Acak Pintar sesuai mood, Pustaka lebih kaya, dan lirik sinkron presisi.',
     points: [
+      'Pemutar Layar Penuh kini lebih ringkas, enteng di GPU, dan tombol Back/kontrol atas langsung responsif saat diklik.',
+      'Notifikasi pop-up Acak Pintar yang mengganggu dihapus agar tampilan pemutar tetap bersih dan nyaman.',
       'Suara mengecil perlahan saat pause dan naik halus saat lanjut putar ala Spotify, bebas jeda saat ganti lagu, dan tetap lancar meski aplikasi diperkecil ke tray.',
-      'Acak Pintar membaca suasana & genre lagu tanpa mengulang lagu yang itu-itu saja, plus perbaikan penuh antrean, ulangi lagu, dan putar otomatis.',
-      'Tampilan lebih bersih dengan huruf setajam Instagram/Threads, sidebar langsung ke Lagu Disukai/Offline/Riwayat, dan Pustaka baru lengkap dengan tab Artis & pencarian.',
-      'Lirik tersimpan di perangkat agar langsung muncul, dukungan lirik sinkron bawaan YT Music, serta pengatur geser waktu lirik (-0,2s / +0,2s).',
+      'Acak Pintar membaca suasana & genre lagu tanpa mengulang lagu yang itu-itu saja, plus perbaikan penuh antrean, Pustaka, dan lirik sinkron presisi.',
     ],
   },
   {
@@ -134,7 +134,7 @@ export const RELEASE_HIGHLIGHTS_V150: ReleaseHighlight[] = [
     points: [
       'Perbaikan besar mesin putar iOS: lagu terbuka jauh lebih cepat, lebih banyak lagu langsung bisa diputar, dan otomatis lanjut lancar dengan suara jeda halus ala Spotify.',
       'Bisa tetap dengar musik tanpa ke-pause saat scroll TikTok, Instagram, atau main game, dengan pemulihan suara otomatis selesai telepon.',
-      'Menu bawah & mini-player kaca makin elastis dan nyaman seperti WhatsApp/Instagram iOS, font SF Pro tajam enak dibaca, bebas tombol berantakan.',
+      'Menu bawah & mini-player kaca makin elastis dan nyaman seperti WhatsApp/Instagram iOS, bebas pop-up shuffle yang mengganggu.',
       'Acak Pintar paham suasana lagu, Pustaka makin kaya (pencarian, tab Artis, sematkan playlist), serta sinkronisasi lirik lebih mulus dengan pengatur timing.',
     ],
   },
