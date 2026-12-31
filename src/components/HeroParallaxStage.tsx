@@ -61,14 +61,20 @@ export const HeroParallaxStage: React.FC<HeroParallaxStageProps> = ({
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
         {/* Left: Editorial Value Proposition & Direct Platform CTA */}
         <div className="min-w-0 lg:col-span-6">
-          <p className="mb-4 font-mono text-[12px] tracking-tight text-white/50 sm:text-[12.5px]">
+          <div className="mb-4 flex flex-wrap items-center gap-2">
             <a
               href="#rilis-150"
-              className="transition-colors hover:text-white/85"
+              className="inline-flex items-center gap-2 rounded-full border border-[#6bdcff]/30 bg-[#6bdcff]/[0.09] px-3 py-1 font-mono text-[11.5px] font-medium text-[#9be7ff] transition-colors hover:border-[#6bdcff]/55 hover:bg-[#6bdcff]/[0.15]"
             >
-              Android &amp; iOS v{releases.android.version} • Windows v{releases.windows.version} — lihat pembaruan
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4be3ac]" aria-hidden="true" />
+              <span>
+                Baru Windows v{releases.windows.version} MSI • iOS 27 Liquid Glass
+              </span>
             </a>
-          </p>
+            <span className="font-mono text-[11.5px] text-white/45">
+              Android &amp; iOS v{releases.android.version}
+            </span>
+          </div>
 
           <h1
             className="font-display text-[36px] font-bold leading-[1.04] tracking-[-0.035em] text-white sm:text-[54px] lg:text-[62px]"
@@ -78,9 +84,10 @@ export const HeroParallaxStage: React.FC<HeroParallaxStageProps> = ({
           </h1>
 
           <p className="mt-5 max-w-lg text-[15.5px] leading-[1.65] text-white/68 sm:text-[17px]">
-            Tampilan kaca bening yang ringan di Android, iPhone, dan Windows. Lengkap dengan
-            Live Photo 3D, Dynamic Island, cari lagu dari YT Music &amp; Spotify, lirik karaoke,
-            serta dengar bareng teman tanpa jeda.
+            Kini dengan ekosistem <strong className="font-medium text-white/90">iOS 27 Liquid Glass</strong>,
+            Liquid Toggle 120fps, Pusat Kontrol Cepat, serta installer resmi Windows{' '}
+            <code className="font-mono text-[14px] text-[#9be7ff]">.msi</code>. Lengkap dengan Live
+            Photo 3D, Dynamic Island, YT Music &amp; Spotify, lirik karaoke, dan Dengar Bersama.
           </p>
 
           {/* Primary Platform Download Controls */}
@@ -115,15 +122,15 @@ export const HeroParallaxStage: React.FC<HeroParallaxStageProps> = ({
               </dd>
             </div>
             <div>
-              <dt className="text-[11.5px] text-white/45">Audio DSP</dt>
-              <dd className="mt-1 font-display text-[17px] font-semibold tabular-nums text-white sm:text-[20px]">
-                12 efek
+              <dt className="text-[11.5px] text-white/45">Visual</dt>
+              <dd className="mt-1 font-display text-[17px] font-semibold text-white sm:text-[20px]">
+                iOS 27 Glass
               </dd>
             </div>
             <div>
-              <dt className="text-[11.5px] text-white/45">Kode sumber</dt>
-              <dd className="mt-1 font-display text-[17px] font-semibold tabular-nums text-white sm:text-[20px]">
-                4 repo
+              <dt className="text-[11.5px] text-white/45">Windows</dt>
+              <dd className="mt-1 font-display text-[17px] font-semibold text-white sm:text-[20px]">
+                Setup .msi
               </dd>
             </div>
           </dl>

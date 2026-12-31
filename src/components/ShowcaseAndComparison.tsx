@@ -1,14 +1,77 @@
 import React, { useState } from 'react';
-import { Check, Minus, Pause, Play, Square } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Check, Minus, Pause, Play, Square, Sparkles } from 'lucide-react';
 import { AURORA_VERSION, COMPARISON_ROWS, SHOWCASE_SLIDES } from '../data/auroraData';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { IPhone15ProFrame } from './IPhone15ProFrame';
+
+const WebLiquidToggle: React.FC<{
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  label: string;
+}> = ({ checked, onChange, label }) => {
+  const [pressed, setPressed] = useState(false);
+  return (
+    <motion.button
+      type="button"
+      role="switch"
+      aria-label={label}
+      aria-checked={checked}
+      whileTap={{ scale: 0.96 }}
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={() => setPressed(false)}
+      onPointerLeave={() => setPressed(false)}
+      onPointerCancel={() => setPressed(false)}
+      onClick={() => onChange(!checked)}
+      className="relative flex h-[30px] w-[52px] shrink-0 cursor-pointer items-center rounded-full p-[3px] outline-none focus-visible:ring-2 focus-visible:ring-[#6bdcff]"
+      style={{
+        background: checked
+          ? 'linear-gradient(135deg, #34d399 0%, #4cc9f0 100%)'
+          : 'rgba(255, 255, 255, 0.14)',
+        boxShadow: checked
+          ? 'inset 0 1px 0 rgba(255,255,255,0.42), 0 4px 14px rgba(76,201,240,0.28)'
+          : 'inset 0 1px 0 rgba(255,255,255,0.16), inset 0 2px 6px rgba(0,0,0,0.35)',
+        transition: 'background 220ms ease, box-shadow 220ms ease',
+      }}
+    >
+      <motion.span
+        initial={false}
+        animate={{
+          x: checked ? 22 : 0,
+          scaleX: pressed ? 1.34 : 1,
+          scaleY: pressed ? 1.12 : 1,
+        }}
+        transition={{
+          x: { type: 'spring', stiffness: 460, damping: 27, mass: 0.82 },
+          scaleX: { type: 'spring', stiffness: 560, damping: 24, mass: 0.72 },
+          scaleY: { type: 'spring', stiffness: 560, damping: 24, mass: 0.72 },
+        }}
+        style={{
+          transformOrigin: checked ? 'right center' : 'left center',
+          background: pressed
+            ? 'linear-gradient(180deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.34) 100%)'
+            : 'linear-gradient(180deg, #ffffff 0%, #eef2f7 100%)',
+          boxShadow: pressed
+            ? 'inset 0 1.5px 0 rgba(255,255,255,0.95), 0 4px 14px rgba(0,0,0,0.36)'
+            : 'inset 0 1px 0 rgba(255,255,255,1), 0 2px 6px rgba(0,0,0,0.34)',
+        }}
+        className="relative block h-6 w-6 overflow-hidden rounded-full"
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-1 top-[2px] h-[6px] rounded-full bg-white/75"
+        />
+      </motion.span>
+    </motion.button>
+  );
+};
 
 export const ShowcaseAndComparison: React.FC = () => {
   const isMobile = useIsMobile();
   const [activeId, setActiveId] = useState(SHOWCASE_SLIDES[0].id);
   const [mobileVideoPlaying, setMobileVideoPlaying] = useState(false);
   const [desktopVideoPaused, setDesktopVideoPaused] = useState(false);
+  const [liquidDemoOn, setLiquidDemoOn] = useState(true);
 
   const activeSlide = SHOWCASE_SLIDES.find((s) => s.id === activeId) ?? SHOWCASE_SLIDES[0];
   const isPosterVideo = activeSlide.mediaType === 'video';
@@ -120,17 +183,40 @@ export const ShowcaseAndComparison: React.FC = () => {
   return (
     <section id="keunggulan" className="cv-auto border-t border-white/[0.08] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Part 1: Feature Showcase */}
-        <div className="max-w-2xl">
-          <h2
-            className="font-display text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-[40px]"
-            style={{ textWrap: 'balance' }}
-          >
-            Fitur unggulan Aurora Music
-          </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-white/62 sm:text-[16px]">
-            Pilih salah satu fitur di bawah ini untuk melihat tampilan asli aplikasinya.
-          </p>
+        {/* Part 1: Feature Showcase + Interactive iOS 27 Liquid Toggle Demo */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <h2
+              className="font-display text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-[40px]"
+              style={{ textWrap: 'balance' }}
+            >
+              Fitur unggulan Aurora Music
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-white/62 sm:text-[16px]">
+              Pilih fitur di bawah atau klik langsung demo{' '}
+              <strong className="font-medium text-white/90">Liquid Toggle iOS 27</strong> di samping.
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md">
+            <div className="flex items-center gap-2.5">
+              <Sparkles
+                className={`h-4 w-4 transition-colors ${liquidDemoOn ? 'text-[#6bdcff]' : 'text-white/45'}`}
+                aria-hidden="true"
+              />
+              <div>
+                <div className="text-[13px] font-semibold text-white">Liquid Glass iOS 27</div>
+                <div className="font-mono text-[11px] text-white/50">
+                  {liquidDemoOn ? 'Spatial 8D & Glass aktif' : 'Klik untuk coba efek cair'}
+                </div>
+              </div>
+            </div>
+            <WebLiquidToggle
+              checked={liquidDemoOn}
+              onChange={setLiquidDemoOn}
+              label="Coba Liquid Toggle iOS 27"
+            />
+          </div>
         </div>
 
         {/* MOBILE LITE SHOWCASE (< 768px): Underline Tabs -> Uncropped iPhone 15 Pro -> Clean Unboxed Copy */}

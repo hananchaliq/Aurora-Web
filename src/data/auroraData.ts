@@ -167,12 +167,12 @@ export const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   },
   {
     id: 'liquid-glass',
-    shortLabel: 'Liquid',
-    title: 'Liquid Glass 1:1 iOS 26 & Dynamic Island Android',
-    subtitle: 'Lensa kaca cair bening berdispersi RGB, ditambah Dynamic Island sistem ala iPhone 15 Pro khusus Android.',
+    shortLabel: 'iOS 27 Liquid',
+    title: 'Liquid Glass iOS 27, Liquid Toggle 120fps & Dynamic Island',
+    subtitle: 'Tetesan kaca cair elastis saat diklik, Pusat Kontrol Cepat di Windows, dan Dynamic Island sistem di Android.',
     description:
-      'Saat dock disentuh atau digeser, kapsul kaca berubah menjadi lensa pembesar dengan refraksi optik jernih, pendar kromatik tepi, dan gerak pegas—lalu turun ke 0% beban GPU saat diam agar ringan di HP RAM 4–6 GB. Di Android, hadir Dynamic Island mengambang di luar aplikasi dengan waveform reaktif bass dan kartu kontrol ekspansi.',
-    specs: ['Liquid Glass 1:1 iOS 26', 'Dynamic Island Android', '0% GPU saat diam', 'Ramah RAM 4–6 GB'],
+      'Di Windows v1.7.0, seluruh shell memakai material iOS 27 Liquid Glass ringan dengan Liquid Toggle yang memanjang seperti tetesan kaca cair saat ditekan, Pusat Kontrol Cepat (Spatial 8D, Timer Tidur, Audio FX), dan layout responsif dari 760px hingga 4K. Di iOS & Android, dock melengkung 120fps turun ke 0% beban GPU saat diam.',
+    specs: ['Liquid Toggle iOS 27', 'Pusat Kontrol Cepat', '0% GPU saat diam', 'Responsif & MSI'],
     mediaType: 'image',
     mediaSrc: '/media/screen-beranda.webp',
   },
@@ -239,22 +239,22 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     modApps: 'Tidak tersedia',
   },
   {
-    feature: 'Liquid Glass 1:1 & Dynamic Island',
-    aurora: 'Shader iOS 26 + Dynamic Island Android',
+    feature: 'Liquid Glass iOS 27 & Dynamic Island',
+    aurora: 'Liquid Toggle iOS 27 + Metal Glass + Dynamic Island',
     freeStream: 'UI standar berbeda tiap platform',
     modApps: 'Tambalan UI tidak konsisten',
   },
   {
-    feature: 'Audio FX, lirik multi-sumber & swipe',
-    aurora: '12 DSP, lirik multi-sumber, swipe & SponsorBlock',
+    feature: 'Audio FX, Pusat Kontrol & lirik multi-sumber',
+    aurora: '12 DSP, Pusat Kontrol Cepat, lirik & SponsorBlock',
     freeStream: 'EQ dasar & lirik dibatasi',
     modApps: 'Sering tidak sinkron',
   },
   {
-    feature: 'Sync Streak V2, batch playlist & update',
-    aurora: 'Sync V2 3 OS, unduh batch & auto-update in-app',
+    feature: 'Installer MSI, Sync V2 & selalu terupdate',
+    aurora: 'Windows MSI resmi, Sync V2 3 OS & redirect web',
     freeStream: 'Unduh offline terkunci langganan',
-    modApps: 'Harus cari APK manual di situs luar',
+    modApps: 'Harus cari file manual di situs luar',
   },
 ];
 
