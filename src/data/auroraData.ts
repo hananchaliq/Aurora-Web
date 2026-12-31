@@ -1,5 +1,5 @@
 export const AURORA_VERSION = '1.6.1';
-export const AURORA_WINDOWS_VERSION = '1.6.1';
+export const AURORA_WINDOWS_VERSION = '1.7.0';
 export const AURORA_DOMAIN = 'aurora.naan.my.id';
 export const TIKTOK_HANDLE = '@rmdhnan_';
 export const TIKTOK_URL = 'https://www.tiktok.com/@rmdhnan_';
@@ -53,22 +53,22 @@ export const DOWNLOAD_RELEASES: Record<PlatformId, DownloadRelease> = {
     id: 'windows',
     platform: 'Windows',
     version: AURORA_WINDOWS_VERSION,
-    fileName: `Aurora-Windows-${AURORA_WINDOWS_VERSION}-Portable.exe`,
+    fileName: `Aurora-Windows-${AURORA_WINDOWS_VERSION}-Setup.msi`,
     sizeLabel: '',
     sizeBytes: 0,
     downloadCount: 0,
     publishedAt: null,
     requirement: 'Windows 10 / 11 (64-bit x64)',
-    installType: 'Portable EXE tanpa instalasi (FFmpeg bawaan + Auto-Update)',
-    directUrl: `https://github.com/hananchaliq/Aurora-Windows/releases/download/v${AURORA_WINDOWS_VERSION}/Aurora-Windows-${AURORA_WINDOWS_VERSION}-Portable.exe`,
+    installType: 'Installer resmi Windows (.msi) • iOS 27 Liquid Glass + Auto-Update Web',
+    directUrl: `https://github.com/hananchaliq/Aurora-Windows/releases/download/v${AURORA_WINDOWS_VERSION}/Aurora-Windows-${AURORA_WINDOWS_VERSION}-Setup.msi`,
     releasePageUrl: 'https://github.com/hananchaliq/Aurora-Windows/releases/latest',
     repoUrl: 'https://github.com/hananchaliq/Aurora-Windows',
     sha256: '',
     recommended: true,
     steps: [
-      `Unduh Aurora-Windows-${AURORA_WINDOWS_VERSION}-Portable.exe ke folder pilihan Anda.`,
-      'Klik dua kali untuk membuka. Jika muncul peringatan Windows SmartScreen (karena belum memakai sertifikat EV berbayar), pilih "More info" lalu "Run anyway".',
-      'Siap dipakai lengkap dengan FFmpeg bawaan, Dengar Bersama lintas OS, Live Photo 3D (MP4 + paket galeri mobile), dan 12 Audio FX.',
+      `Unduh Aurora-Windows-${AURORA_WINDOWS_VERSION}-Setup.msi dari tombol di atas.`,
+      'Klik dua kali file .msi untuk menjalankan wizard instalasi resmi Windows (shortcut Start Menu & Desktop dibuat otomatis). Jika muncul Windows SmartScreen, pilih "More info" lalu "Run anyway".',
+      'Siap dipakai dengan iOS 27 Liquid Glass Motion UI, tata letak responsif segala ukuran jendela, FFmpeg bawaan, Dengar Bersama lintas OS, dan pengingat update otomatis ke web.',
     ],
   },
   ios: {
@@ -118,12 +118,12 @@ export const RELEASE_HIGHLIGHTS_V150: ReleaseHighlight[] = [
     platform: 'Windows',
     version: AURORA_WINDOWS_VERSION,
     summary:
-      'Transisi lagu super halus dengan jeda mengecil ala Spotify, Acak Pintar sesuai mood, Pustaka lebih kaya, dan lirik sinkron presisi.',
+      'Ekosistem iOS 27 Liquid Glass + Liquid Toggle 120fps, Pusat Kontrol Cepat, tata letak responsif segala ukuran jendela, installer resmi .msi, dan auto-update ke web.',
     points: [
-      'Pemutar Layar Penuh kini lebih ringkas, enteng di GPU, dan tombol Back/kontrol atas langsung responsif saat diklik.',
-      'Notifikasi pop-up Acak Pintar yang mengganggu dihapus agar tampilan pemutar tetap bersih dan nyaman.',
-      'Suara mengecil perlahan saat pause dan naik halus saat lanjut putar ala Spotify, bebas jeda saat ganti lagu, dan tetap lancar meski aplikasi diperkecil ke tray.',
-      'Acak Pintar membaca suasana & genre lagu tanpa mengulang lagu yang itu-itu saja, plus perbaikan penuh antrean, Pustaka, dan lirik sinkron presisi.',
+      'Material iOS 27 Liquid Glass yang ringan di GPU lengkap dengan Liquid Toggle elastis saat diklik, Ambient Artwork Aura, dan floating dock kaca.',
+      'Pusat Kontrol Cepat di titlebar (Spatial 8D, Autoplay, SponsorBlock, Timer Tidur, Kualitas Audio, Efek Suara Instan) serta overlay Pintasan Keyboard (tombol ?).',
+      'Tata letak adaptif penuh dari jendela ringkas 760px hingga layar lebar: Sidebar otomatis menyusut ke icon-rail, panel kanan melayang, dan kontrol pemutar menyesuaikan.',
+      'Penginstalan resmi berbasis Windows Installer (.msi) dengan shortcut Start Menu & Desktop otomatis, serta pengecekan update berkala yang langsung mengarahkan ke web resmi.',
     ],
   },
   {
@@ -291,7 +291,7 @@ export const TRANSPARENT_REPOS: TransparentRepo[] = [
     name: 'Aurora-Windows',
     stack: 'Electron / React 19 / TypeScript / WebAudio DSP',
     description:
-      'Desktop Windows Portable dengan FFmpeg bawaan, Live Photo 3D (MP4 & paket galeri mobile), Dengar Bersama, dan auto-update in-app.',
+      'Desktop Windows (.msi Installer) dengan iOS 27 Liquid Glass & Liquid Toggle, Pusat Kontrol Cepat, FFmpeg bawaan, Live Photo 3D, Dengar Bersama, dan auto-update web.',
     url: 'https://github.com/hananchaliq/Aurora-Windows',
   },
   {
@@ -339,14 +339,14 @@ export const JAJAN_PRESETS = [
     label: 'Traktir Cemilan / Es Teh',
     hint: 'Biar makin semangat fixing bug',
     preview:
-      'Halo Hanan! Gue habis cobain Aurora Music v1.6.0, keren banget gratis & bebas iklan. Mau jajanin cemilan / es teh nih buat semangatin update berikutnya, kirim QRIS / rekeningnya ya!',
+      'Halo Hanan! Gue habis cobain Aurora Music v1.7.0, keren banget gratis & bebas iklan. Mau jajanin cemilan / es teh nih buat semangatin update berikutnya, kirim QRIS / rekeningnya ya!',
   },
   {
     id: 'makan',
     label: 'Traktir Makan / Mie',
     hint: 'Support tenaga ngoding rilis selanjutnya',
     preview:
-      'Halo Hanan! Aurora Music v1.6.0 mantap parah, fitur Live Photo 3D, Dengar Bersama, sama Audio FX-nya kepake banget. Gue mau jajanin makan siang / mie nih buat support project Aurora, boleh minta info QRIS / e-wallet-nya?',
+      'Halo Hanan! Aurora Music v1.7.0 mantap parah, fitur Live Photo 3D, Dengar Bersama, sama Audio FX-nya kepake banget. Gue mau jajanin makan siang / mie nih buat support project Aurora, boleh minta info QRIS / e-wallet-nya?',
   },
   {
     id: 'support',

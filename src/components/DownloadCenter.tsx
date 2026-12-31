@@ -66,7 +66,7 @@ const PrimaryInstallerPanel: React.FC<{ release: DownloadRelease }> = ({ release
         >
           <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="truncate">
-            Unduh {release.id === 'windows' ? 'EXE Portable' : 'APK Resmi'}
+            Unduh {release.id === 'windows' ? 'Installer MSI' : 'APK Resmi'}
             {release.sizeLabel ? ` (${release.sizeLabel})` : ''}
           </span>
         </a>

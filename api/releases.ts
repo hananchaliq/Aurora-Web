@@ -72,15 +72,15 @@ const PLATFORM_CONFIGS: readonly PlatformConfig[] = [
   {
     id: 'windows',
     repo: 'hananchaliq/Aurora-Windows',
-    matchAsset: (name) => name.toLowerCase().endsWith('-portable.exe'),
+    matchAsset: (name) => name.toLowerCase().endsWith('.msi'),
     fallbackAssetMatcher: (name) => name.toLowerCase().endsWith('.exe'),
     baseline: {
       id: 'windows',
       repo: 'hananchaliq/Aurora-Windows',
-      version: BASELINE_VERSION,
-      tag: `v${BASELINE_VERSION}`,
-      name: `Aurora-Windows-${BASELINE_VERSION}-Portable.exe`,
-      browser_download_url: `https://github.com/hananchaliq/Aurora-Windows/releases/download/v${BASELINE_VERSION}/Aurora-Windows-${BASELINE_VERSION}-Portable.exe`,
+      version: '1.7.0',
+      tag: 'v1.7.0',
+      name: 'Aurora-Windows-1.7.0-Setup.msi',
+      browser_download_url: 'https://github.com/hananchaliq/Aurora-Windows/releases/download/v1.7.0/Aurora-Windows-1.7.0-Setup.msi',
       sizeLabel: '',
       sizeBytes: 0,
       downloadCount: 0,
@@ -88,7 +88,7 @@ const PLATFORM_CONFIGS: readonly PlatformConfig[] = [
       html_url: 'https://github.com/hananchaliq/Aurora-Windows/releases/latest',
       publishedAt: null,
       releaseNotes:
-        'Live Photo 3D v2 (ekspor MP4 + paket Live Photo galeri mobile), sumber ganda YT Music + Spotify, Dengar Bersama lintas 3 OS tanpa jeda, Sync Streak & Riwayat V2, lirik multi-sumber, unduh batch playlist, FFmpeg bawaan, dan auto-update in-app.',
+        'iOS 27 Liquid Glass Motion UI, tata letak responsif adaptif segala ukuran jendela, installer resmi Windows (.msi), auto-update redirect ke web resmi, Live Photo 3D v2, sumber ganda YT Music + Spotify, dan Dengar Bersama lintas 3 OS.',
     },
   },
   {
